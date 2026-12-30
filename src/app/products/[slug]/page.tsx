@@ -162,15 +162,17 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {product.gallery && (
-        <section className="container-page pb-20 md:pb-28">
-          <h2 className="display-3 mb-8">{product.gallery.title}</h2>
+        <section className="pb-20 md:pb-28">
+          <h2 className="display-3 container-page mb-8">
+            {product.gallery.title}
+          </h2>
           <ul className="gallery" tabIndex={0} aria-label="Screenshots">
             {product.gallery.screens.map((screen) => (
               <li key={screen.file}>
                 <ScreenImage
                   product={product}
                   screen={screen}
-                  sizes="(min-width: 1024px) 272px, 208px"
+                  sizes="(min-width: 1024px) 272px, (min-width: 768px) 208px, 72vw"
                 />
               </li>
             ))}

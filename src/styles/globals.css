@@ -887,19 +887,38 @@ a:hover > .arrow-out {
 }
 
 /* ----------------------------------------------------------------- Gallery */
+/* The strip is as wide as the screen, so pictures leave past its edges. The
+   space on the sides is inside the strip and scrolls away with them. */
 .gallery {
+  --card: clamp(13rem, 21vw, 17rem);
+  --side: max(2.5rem, calc((100% - 84rem) / 2 + 2.5rem));
   display: flex;
   gap: 1rem;
-  padding-bottom: 1rem;
+  padding: 0 var(--side) 1rem;
   overflow-x: auto;
+  scroll-padding-inline: var(--side);
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
+.gallery:focus-visible {
+  outline-offset: -2px;
+}
 .gallery li {
   flex: none;
-  width: clamp(13rem, 21vw, 17rem);
+  width: var(--card);
   scroll-snap-align: start;
+}
+/* On a phone one picture rests in the middle, with its neighbors showing. */
+@media (max-width: 767px) {
+  .gallery {
+    --card: clamp(13rem, min(72vw, 40svh), 19rem);
+    --side: calc((100% - var(--card)) / 2);
+    scroll-snap-type: x mandatory;
+  }
+  .gallery li {
+    scroll-snap-align: center;
+  }
 }
 .gallery img {
   width: 100%;
