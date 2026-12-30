@@ -21,7 +21,7 @@ const groups = [
     ],
   },
   {
-    title: 'Studio',
+    title: 'Site',
     links: [
       { href: '/development', label: 'Development' },
       { href: '/about', label: 'About' },

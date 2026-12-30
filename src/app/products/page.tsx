@@ -9,7 +9,7 @@ import { openSource, site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Products',
+  title: 'iPhone and Android apps',
   description: `Apps by Ruslan Butov: ${productNames}. See what each one does, who it’s for and where to get it.`,
   path: '/products',
 });
@@ -19,8 +19,8 @@ export default function ProductsPage() {
     <>
       <PageHeader title="Products">
         <p>
-          I design, build and publish every app on this page. Each one has its
-          own website, support contact and privacy policy.
+          I design, build and publish every app on this page. Each one has a
+          website, a support contact and a privacy policy.
         </p>
       </PageHeader>
 

@@ -7,7 +7,7 @@ import { pageMetadata } from '~/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
-    'What butov.dev does and doesn’t collect, who hosts it, and where to find the privacy policy of each app.',
+    'What butov.dev does and doesn’t collect, who hosts it, how email is handled, and where to find the privacy policy of each app.',
   path: '/privacy',
 });
 
@@ -33,13 +33,21 @@ export default function PrivacyPage() {
         </Row>
         <Row title="What I collect">
           <p>
-            Nothing through the pages themselves. I don’t track visits, build
-            profiles or sell personal information.
+            I don’t use analytics, track visits, build profiles, sell personal
+            information or share it for advertising. The host processes some
+            technical data to deliver pages, described below. There’s no
+            tracking to turn off, so the site works the same if your browser
+            sends a Do Not Track or Global Privacy Control signal.
           </p>
           <p>
             If you use the light and dark switch, your browser remembers the
             choice in its local storage on your device. It isn’t sent anywhere.
             Clearing the site’s data in your browser removes it.
+          </p>
+          <p>
+            The playable demos run in your browser, and I don’t record what you
+            do in them. A demo may load another picture from this website as you
+            play.
           </p>
         </Row>
         <Row title="Hosting">
@@ -47,14 +55,14 @@ export default function PrivacyPage() {
             The site is hosted by Vercel. Like any web host, Vercel processes
             technical data to deliver pages and keep the service secure, such as
             your IP address, browser type, the page requested and the time. See{' '}
-            <TextLink href="https://vercel.com/legal/privacy-policy">
-              Vercel’s privacy policy
+            <TextLink href="https://vercel.com/legal/privacy-notice">
+              Vercel’s privacy notice
             </TextLink>
             .
           </p>
           <p>
             Fonts and pictures are served from this website, so opening a page
-            doesn’t contact other companies.
+            doesn’t contact any company besides the host.
           </p>
         </Row>
         <Row title="Email">

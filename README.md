@@ -31,7 +31,8 @@ run `npx serve out` after building.
 The Vercel project imports `rbutov/butov-dev` from GitHub with the Next.js
 framework preset and repository root as its root directory. Pushes to `main`
 deploy production; pull requests receive preview deployments. No deployment
-secrets are needed in GitHub Actions. CI checks lint, types and the static build.
+secrets are needed in GitHub Actions. CI runs the tests, lint, type checks and the static build.
+`vercel.json` keeps the text copies of pages that Next.js exports out of search.
 
 ## Structure
 

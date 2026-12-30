@@ -150,6 +150,6 @@ export const mahjongGuru: Product = {
   supportEmail: 'support@mahjongguru.app',
   schema: {
     category: 'GameApplication',
-    operatingSystem: 'iOS 16 or later, Android 8 or later',
+    operatingSystem: 'iOS 16 or later, iPadOS 16 or later, Android 8 or later',
   },
 };

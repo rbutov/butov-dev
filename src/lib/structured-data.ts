@@ -38,6 +38,18 @@ export const siteSchema = {
   ],
 };
 
+/** Marks the About page as the profile of the person behind the site. */
+export const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${site.url}/about#profile`,
+  url: `${site.url}/about`,
+  name: `About ${site.operator.name}`,
+  inLanguage: 'en-US',
+  isPartOf: { '@id': `${site.url}/#website` },
+  mainEntity: personSchema,
+};
+
 /** Only facts from the registry: no ratings, and an offer only when it's live. */
 export function productSchema(product: Product) {
   const downloads = getDownloads(product);

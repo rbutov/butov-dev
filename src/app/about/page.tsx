@@ -1,11 +1,13 @@
 import EditorWindow from '~/components/editor-window';
+import JsonLd from '~/components/json-ld';
 import { TextLink } from '~/components/links';
 import { Row } from '~/components/page-parts';
 import { site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
+import { profileSchema } from '~/lib/structured-data';
 
 export const metadata = pageMetadata({
-  title: 'About',
+  title: 'About the developer',
   description:
     'Ruslan Butov is an independent software developer and publisher in the San Francisco Bay Area, California. Meet the person behind the apps.',
   path: '/about',
@@ -14,6 +16,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={profileSchema} />
       <header className="container-page grid items-center gap-12 pb-20 pt-14 md:pt-24 lg:grid-cols-[6fr_6fr] lg:gap-16">
         <div>
           <h1 className="display-2">Ruslan Butov</h1>
@@ -99,9 +102,9 @@ export default function AboutPage() {
               <TextLink href={site.googlePlay}>Google Play</TextLink>.
             </p>
             <p>
-              Each app has its own website, support address, privacy policy and,
-              where it needs them, terms of use. Those documents cover the app.
-              The ones on butov.dev cover only this website.
+              Each app has its own website and privacy policy, a support address
+              and, where it needs them, terms of use. Those documents cover the
+              app. The ones on butov.dev cover only this website.
             </p>
           </div>
         </Row>
