@@ -62,7 +62,7 @@ export const splitGuru: Product = {
     },
     {
       title: 'Everyone picks their own',
-      text: 'Friends join your table from their phones, nearby or with a code, and tap what they had. A shared dish can be split evenly or 2 to 1.',
+      text: 'Friends join your table from their phones, nearby or with a code, and tap what they had. A shared dish can be split evenly or 2\u00a0to\u00a01.',
       screen: step(
         'pick',
         'A dish shared by four people, one shared by two, and a choice of tips.'

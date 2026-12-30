@@ -26,7 +26,7 @@ export default function SupportPage() {
         </p>
       </PageHeader>
       <div className="container-page pb-24">
-        <ul className="border-b border-line">
+        <ul>
           {products.map((product) => (
             <li key={product.slug} id={product.slug} className="support-row">
               <ProductIcon product={product} size={56} />
@@ -50,7 +50,7 @@ export default function SupportPage() {
           ))}
         </ul>
 
-        <div className="pt-20">
+        <div className="pt-6">
           <Row title="Common questions" id="questions">
             <div className="faq">
               <details>

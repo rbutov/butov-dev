@@ -45,7 +45,7 @@ export default function ContactPage() {
             {products.map((product) => (
               <li
                 key={product.slug}
-                className="grid gap-x-6 sm:grid-cols-[11rem_1fr_11rem]"
+                className="grid gap-x-6 sm:grid-cols-[11rem_1fr] xl:grid-cols-[11rem_1fr_11rem]"
               >
                 <span className="font-semibold">{product.name}</span>
                 <TextLink
@@ -53,9 +53,11 @@ export default function ContactPage() {
                 >
                   {product.supportEmail}
                 </TextLink>
-                <TextLink href={product.links.website}>
-                  {new URL(product.links.website).host}
-                </TextLink>
+                <span className="sm:col-start-2 xl:col-start-auto">
+                  <TextLink href={product.links.website}>
+                    {new URL(product.links.website).host}
+                  </TextLink>
+                </span>
               </li>
             ))}
           </ul>

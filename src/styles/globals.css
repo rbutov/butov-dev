@@ -625,7 +625,7 @@ a:hover > .arrow-out {
   overflow-wrap: anywhere;
   hyphens: auto;
   margin-top: 0.85rem;
-  font-size: 1.1875rem;
+  font-size: min(1.1875rem, 4.95vw);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -850,9 +850,6 @@ a:hover > .arrow-out {
 
 /* --------------------------------------------------------------- Questions */
 .faq details {
-  border-bottom: 1px solid var(--line);
-}
-.faq details:first-child {
   border-top: 1px solid var(--line);
 }
 .faq summary {
@@ -1382,6 +1379,11 @@ a:hover > .arrow-out {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+@media (max-width: 639px) {
+  .next-product .display-3 {
+    font-size: 1.625rem;
+  }
+}
 @media (max-width: 379px) {
   .next-product {
     gap: 0.75rem;
@@ -1431,6 +1433,11 @@ a:hover > .arrow-out {
 }
 .support-row-links {
   grid-column: 2;
+}
+@media (max-width: 359px) {
+  .support-row {
+    column-gap: 0.5rem;
+  }
 }
 @media (min-width: 900px) {
   .support-row {
