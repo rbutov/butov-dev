@@ -33,7 +33,7 @@ export default function AboutPage() {
           <div className="prose-page">
             <p>
               I like software that takes a small, familiar hassle and makes it
-              pleasant: sorting a card collection, sharing a dinner bill,
+              pleasant: sharing a dinner bill, sorting a card collection,
               learning to solve a cube.
             </p>
             <p>

@@ -9,8 +9,11 @@ import { Status } from './store-status';
 /** Products as colored tiles that fill their rows, however many there are. */
 export default function ProductWall({
   products,
+  priority = false,
 }: {
   products: readonly Product[];
+  /** The wall is at the top of the page: load its first picture right away. */
+  priority?: boolean;
 }) {
   const lead = leadTiles(products.length);
   return (
@@ -35,6 +38,7 @@ export default function ProductWall({
                 product={product}
                 screen={product.wall ?? product.stage[1]}
                 sizes="(min-width: 1024px) 260px, (min-width: 640px) 34vw, 60vw"
+                priority={priority && index === 0}
               />
             </div>
           </Link>

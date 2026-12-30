@@ -216,29 +216,17 @@ a:hover > .arrow-out {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--page) 86%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px);
-  backdrop-filter: saturate(1.6) blur(18px);
+  /* Solid, so that Safari's status bar above it takes the same color. */
+  background: var(--page);
 }
-/* The header's hairline appears once the page has moved under it. */
+/* No line under the header. The page fades out as it moves under it. */
 .site-header::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: var(--line);
-}
-@supports (animation-timeline: scroll()) {
-  .site-header::after {
-    animation: header-line linear both;
-    animation-timeline: scroll();
-    animation-range: 0 60px;
-  }
-}
-@keyframes header-line {
-  from {
-    opacity: 0;
-  }
+  inset: 100% 0 auto;
+  height: 1.25rem;
+  background: linear-gradient(var(--page), transparent);
+  pointer-events: none;
 }
 .site-logo {
   display: inline-flex;
@@ -280,7 +268,6 @@ a:hover > .arrow-out {
   height: calc(100dvh - 4rem);
   overflow-y: auto;
   background: var(--page);
-  border-top: 1px solid var(--line);
 }
 .mobile-menu:not([hidden]) {
   animation: menu-in 0.22s ease-out;
@@ -605,12 +592,12 @@ a:hover > .arrow-out {
 }
 .status {
   display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
-  white-space: nowrap;
 }
 .status::before {
   content: '';
+  flex: none;
+  margin-top: calc(0.5lh - 4.5px);
   width: 9px;
   height: 9px;
   border: 1.5px solid currentColor;
@@ -1274,10 +1261,6 @@ a:hover > .arrow-out {
 :root[data-theme='dark'] .theme-switch-thumb {
   transform: translateX(16px);
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-}
 .editor-caret {
   animation: caret 1s step-end infinite;
 }
@@ -1295,9 +1278,7 @@ a:hover > .arrow-out {
 }
 @media (prefers-reduced-motion: reduce) {
   .editor-caret,
-  .ai-caption:not(:empty)::after,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  .ai-caption:not(:empty)::after {
     animation: none;
   }
   .theme-switch-thumb {
@@ -1404,6 +1385,23 @@ a:hover > .arrow-out {
   gap: 1rem;
   margin-top: clamp(1rem, 3vw, 2rem);
   padding: 1.75rem 1.5rem;
+}
+.next-product > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 379px) {
+  .next-product {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+  .next-product .product-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+  .next-product .display-3 {
+    font-size: 1.375rem;
+  }
 }
 .next-product .bracket {
   display: none;

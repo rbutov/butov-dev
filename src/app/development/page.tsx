@@ -107,9 +107,9 @@ export default function DevelopmentPage() {
         </Row>
         <Row title="Who it’s for">
           <p>
-            People, not companies. The apps are for collectors, puzzle players,
-            friends at a restaurant table, first-time investors practicing with
-            play money, and kids learning to solve a cube.
+            People, not companies. The apps are for friends at a restaurant
+            table, card collectors, puzzle players, first-time investors
+            practicing with play money, and kids learning to solve a cube.
           </p>
         </Row>
         <Row title="What came out of it">

@@ -122,6 +122,7 @@ export default function MahjongBoard() {
               type="button"
               aria-label={`${faces[tile.face]}${free ? '' : ', blocked'}`}
               aria-pressed={picked === index}
+              aria-hidden={isGone || undefined}
               disabled={isGone}
               className="mahjong-tile"
               data-free={free || undefined}
@@ -151,7 +152,9 @@ export default function MahjongBoard() {
           onClick={() => {
             setGone([]);
             setPicked(null);
-            setMessage('');
+            setMessage('A new board. Pick two of a kind.');
+            // This button is about to be disabled, so go back to the board.
+            root.current?.focus({ preventScroll: true });
           }}
         >
           Deal again

@@ -26,15 +26,24 @@ const start = [
 /** A receipt where everyone taps what they had. */
 export default function SplitBill() {
   const [picks, setPicks] = useState(start);
+  const [change, setChange] = useState('');
   const shares = splitBill(picks, people.length);
   const open = shares[people.length]!;
 
-  const toggle = (row: number, person: number) =>
-    setPicks((current) =>
-      current.map((dish, i) =>
-        i === row ? dish.map((on, j) => (j === person ? !on : on)) : dish
-      )
+  function toggle(row: number, person: number) {
+    const next = picks.map((dish, i) =>
+      i === row ? dish.map((on, j) => (j === person ? !on : on)) : dish
     );
+    const after = splitBill(next, people.length);
+    setPicks(next);
+    setChange(
+      people
+        .flatMap(({ name }, i) =>
+          after[i] === shares[i] ? [] : [`${name} ${dollars(after[i]!)}. `]
+        )
+        .join('')
+    );
+  }
 
   return (
     <div className="bill">
@@ -92,6 +101,8 @@ export default function SplitBill() {
         ))}
       </dl>
       <p role="status" className="demo-status">
+        {/* The amounts change in sight, so say them to screen readers. */}
+        <span className="sr-only">{change}</span>
         {open > 0
           ? `${dollars(open)} still needs someone.`
           : `All ${dollars(totalCents)} is covered, to the cent.`}

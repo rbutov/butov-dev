@@ -136,16 +136,20 @@ export default function Cube() {
     return Promise.all(running);
   }
 
+  function look(x: number, y: number) {
+    angle.current = { x: Math.max(-60, Math.min(60, x)), y };
+    if (view.current)
+      view.current.style.transform = `rotateX(${angle.current.x}deg) rotateY(${angle.current.y}deg)`;
+  }
+
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!drag.current || !view.current) return;
+    if (!drag.current) return;
     const { x, y } = drag.current;
     drag.current = { x: event.clientX, y: event.clientY };
-    angle.current.y += (event.clientX - x) * 0.5;
-    angle.current.x = Math.max(
-      -60,
-      Math.min(60, angle.current.x - (event.clientY - y) * 0.5)
+    look(
+      angle.current.x - (event.clientY - y) * 0.5,
+      angle.current.y + (event.clientX - x) * 0.5
     );
-    view.current.style.transform = `rotateX(${angle.current.x}deg) rotateY(${angle.current.y}deg)`;
   }
 
   const nextLabel = next && `Next: ${next.side} side, ${direction(next.back)}`;
@@ -201,12 +205,19 @@ export default function Cube() {
         next={next}
         onTurn={(turn) => void play([turn])}
       />
-      <div className="demo-bar">
+      <div className="demo-bar cube-bar">
         <p role="status" className="demo-status">
           {solved
             ? 'Solved. That’s the feeling.'
             : `${nextLabel}. ${history.length} ${history.length === 1 ? 'turn' : 'turns'} to go.`}
         </p>
+        <button
+          type="button"
+          className="button button-quiet"
+          onClick={() => look(-angle.current.x, angle.current.y + 180)}
+        >
+          See the other side
+        </button>
         <button
           type="button"
           className="button button-quiet"

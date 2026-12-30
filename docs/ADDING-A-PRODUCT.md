@@ -44,7 +44,8 @@ change every field. `types.ts` explains each one. Some that matter most:
 - `slug` is the address, `/products/<slug>`. Don't change it after publishing.
 - `status` and `listings` must match the stores today. An `available` listing
   needs its store URL, and the page then shows a download button.
-- `theme` holds the stage colors. `ink` must reach a 4.5:1 contrast on `stage`.
+- `theme` holds the stage colors. `ink` must reach a 4.5:1 contrast on both
+  `stage` and `glow`.
 - `stage` is exactly three screens: left, centre, right.
 - `width` and `height` are the real pixel size of the 640 px file.
 - `highlights` has two to four entries.

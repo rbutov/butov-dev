@@ -25,7 +25,7 @@ export default function HoloCard() {
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     const node = card.current;
-    if (!node) return;
+    if (!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = event.currentTarget.getBoundingClientRect();
     const at = (value: number, size: number) =>
       Math.min(1, Math.max(0, value / size));

@@ -26,7 +26,7 @@ export default function ProductsPage() {
 
       <div className="container-page">
         <h2 className="sr-only">All products</h2>
-        <ProductWall products={products} />
+        <ProductWall products={products} priority />
       </div>
 
       <section className="container-page pt-20 md:pt-28">
