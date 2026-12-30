@@ -53,8 +53,14 @@ export default function ThemeToggle() {
       document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(next);
     setTheme(next);
+    // Back on the system's theme: forget the choice, so it follows again.
+    const system: Theme = window.matchMedia('(prefers-color-scheme: dark)')
+      .matches
+      ? 'dark'
+      : 'light';
     try {
-      localStorage.setItem('theme', next);
+      if (next === system) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
     } catch {}
   }
 

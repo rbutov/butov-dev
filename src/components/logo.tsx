@@ -6,16 +6,14 @@ const MARK_PATH =
 
 export default function Logo() {
   return (
-    <Link
-      href="/"
-      aria-label="butov.dev"
-      className="site-logo"
-      title="butov.dev"
-    >
-      <svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true">
+    <Link href="/" className="site-logo" aria-label="butov.dev home">
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
         <rect width="100" height="100" rx="22.5" className="site-logo-tile" />
         <path d={MARK_PATH} className="site-logo-mark" />
       </svg>
+      <span className="font-mono text-[15px] font-semibold tracking-tight">
+        butov.dev
+      </span>
     </Link>
   );
 }

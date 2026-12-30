@@ -1,22 +1,25 @@
-import { Inter } from 'next/font/google';
+import { type Metadata, type Viewport } from 'next';
+import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { type ReactNode } from 'react';
 
 import '../styles/globals.css';
-import Logo from './logo';
-import ThemeToggle from './theme-toggle';
-import WindowControls from './window-controls';
+import JsonLd from '~/components/json-ld';
+import SiteFooter from '~/components/site-footer';
+import SiteHeader from '~/components/site-header';
+import { site } from '~/content/site';
+import { siteSchema } from '~/lib/structured-data';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-});
+const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
-export const metadata = {
-  title: 'Ruslan Butov | Senior Software Engineer',
-  description:
-    'Ruslan Butov — Senior Software Engineer based in the San Francisco Bay Area. Connect on GitHub and LinkedIn.',
-  metadataBase: new URL('https://butov.dev'),
-  applicationName: 'butov.dev',
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: '%s | Ruslan Butov' },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.operator.name, url: site.url }],
+  creator: site.operator.name,
+  publisher: site.operator.name,
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '48x48' },
@@ -27,54 +30,43 @@ export const metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   manifest: '/site.webmanifest',
-  openGraph: {
-    type: 'website',
-    url: 'https://butov.dev',
-    siteName: 'butov.dev',
-    title: 'Ruslan Butov | Senior Software Engineer',
-    description:
-      'Ruslan Butov — Senior Software Engineer based in the San Francisco Bay Area.',
-    images: [
-      { url: '/og-image.png', width: 1200, height: 630, alt: 'butov.dev' },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/og-image.png'],
-  },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0d' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Sets the theme before the first paint, so it never flashes. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()`,
           }}
         />
+        <JsonLd data={siteSchema} />
       </head>
-      <body className={`font-sans ${inter.variable}`}>
-        <main className="page-background flex min-h-svh items-center justify-center px-3 py-10 sm:px-4">
-          <section
-            aria-label="Ruslan Butov profile"
-            className="editor-window w-fit max-w-full overflow-hidden rounded-2xl border"
-          >
-            <header className="flex h-9 items-center gap-3 px-3.5">
-              <WindowControls />
-              <Logo />
-              <ThemeToggle />
-            </header>
-            <div className="editor-surface mx-2 mb-2 rounded-xl px-2 py-6 sm:px-6">
-              {children}
-            </div>
-          </section>
+      <body className="font-sans">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
         </main>
+        <SiteFooter />
       </body>
     </html>
   );

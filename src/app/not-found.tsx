@@ -1,19 +1,30 @@
-import Link from 'next/link';
-import { type FC } from 'react';
+import { type Metadata } from 'next';
 
-const NotFound: FC = () => {
+import Bracket from '~/components/bracket';
+import { Button } from '~/components/links';
+
+export const metadata: Metadata = { title: 'Page not found' };
+
+export default function NotFound() {
   return (
-    <div className="flex w-96 max-w-full flex-col items-center justify-center font-mono">
-      <h1 className="mb-4 text-6xl font-bold">404</h1>
-      <p className="mb-8 text-xl">Page not found</p>
-      <Link
-        href="/"
-        className="profile-link rounded border border-current px-4 py-2"
-      >
-        Go back home
-      </Link>
-    </div>
+    <section className="container-page section flex min-h-[70svh] flex-col items-start justify-center">
+      <p className="address-link" aria-hidden="true">
+        <Bracket side="left" />
+        404
+        <Bracket side="right" />
+      </p>
+      <h1 className="display-3 mt-10">
+        There’s nothing between these brackets
+      </h1>
+      <p className="lede mt-4">
+        The page may have moved, or the address has a typo in it.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button href="/">Go to the home page</Button>
+        <Button href="/products" variant="quiet">
+          See products
+        </Button>
+      </div>
+    </section>
   );
-};
-
-export default NotFound;
+}
