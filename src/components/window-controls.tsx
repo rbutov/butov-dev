@@ -206,7 +206,7 @@ export default function WindowControls() {
       <div className="flex gap-2">
         <button
           type="button"
-          aria-label="Close window"
+          aria-label="Try to close the editor"
           className="window-dot window-dot-close h-3 w-3 rounded-full"
           onPointerDown={(e) => (pointerType.current = e.pointerType)}
           onPointerEnter={onPointerEnter}

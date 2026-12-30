@@ -1,0 +1,81 @@
+# Adding a product
+
+Each product is one typed file plus a folder of pictures. The home page,
+product pages, support directory, contact page, footer, editor window, legal
+link lists, sitemap, social images and structured data all read the same list.
+
+## Before you start
+
+This repository and website are public. Add a product only when:
+
+- it is already public, or you have decided to announce it here;
+- every claim can be checked on its website or store page;
+- the pictures are already public, and contain no customer data;
+- it has its own published privacy policy.
+
+Leave out anything you can't confirm. Don't add ratings, download counts, prices
+or release dates from memory.
+
+## 1. Add the pictures
+
+Create `public/products/<slug>/`:
+
+| File | Size |
+| --- | --- |
+| `icon.png` | 256 × 256 px, square corners or transparent |
+| `<screen>.webp` | 640 px wide |
+| `<screen>-360.webp` | the same picture, 360 px wide |
+
+You need at least three screens. Tall pictures appear inside a phone; a picture
+whose height is 1.5 times its width or less appears as a plain tile.
+
+With [`cwebp`](https://developers.google.com/speed/webp/docs/cwebp):
+
+```sh
+cwebp -q 82 -resize 640 0 home.png -o home.webp
+cwebp -q 78 -resize 360 0 home.png -o home-360.webp
+```
+
+## 2. Describe the product
+
+Copy an existing file in `src/content/products/`, such as `split-guru.ts`, and
+change every field. `types.ts` explains each one. Some that matter most:
+
+- `slug` is the address, `/products/<slug>`. Don't change it after publishing.
+- `status` and `listings` must match the stores today. An `available` listing
+  needs its store URL, and the page then shows a download button.
+- `theme` holds the stage colors. `ink` must reach a 4.5:1 contrast on `stage`.
+- `stage` is exactly three screens: left, centre, right.
+- `width` and `height` are the real pixel size of the 640 px file.
+- `alt` says what the picture shows.
+- `links.privacy` is required. Leave out `support` or `terms` if the page
+  doesn't exist; support then uses `supportEmail`.
+
+## 3. Add it to the list
+
+Import the product in `src/content/products/index.ts` and place it in
+`products`. The order there is the order on the site. `flagship` sets the
+product that leads the home page.
+
+The showcase on the home page fits five products comfortably. For a sixth, check
+the tabs at 375 px and 1024 px.
+
+## 4. Check it
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npx serve out
+```
+
+Then look at `/`, `/products`, `/products/<slug>`, `/support` and
+`/og/<slug>.png` on a phone-sized and a wide window, in light and dark. Open
+every link once.
+
+## When a product launches
+
+1. Change its listing to `{ store, state: 'available', url }`.
+2. Update `status`, `price`, `platforms` and the FAQ about downloading.
+3. Check that the store page's developer name, support link and privacy link
+   agree with this site.
