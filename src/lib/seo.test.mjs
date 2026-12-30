@@ -23,7 +23,7 @@ const { products, getDownloads, productPath } =
   await import('../content/products/index.ts');
 const { site } = await import('../content/site.ts');
 const { pageMetadata } = await import('./metadata.ts');
-const { personSchema, productSchema, profileSchema } =
+const { productSchema, profileSchema, siteSchema } =
   await import('./structured-data.ts');
 const { default: sitemap } = await import('../app/sitemap.ts');
 
@@ -71,8 +71,12 @@ test('structured data offers only what a store has', () => {
     );
   }
   // The operator is an individual, and both graphs describe the same one.
-  assert.equal(profileSchema.mainEntity['@type'], 'Person');
-  assert.equal(profileSchema.mainEntity['@id'], personSchema['@id']);
+  for (const person of [profileSchema.mainEntity, siteSchema['@graph'][0]]) {
+    assert.ok(person && 'jobTitle' in person);
+    assert.equal(person['@type'], 'Person');
+    assert.equal(person['@id'], `${site.url}/#ruslan-butov`);
+    assert.equal(person.name, site.operator.name);
+  }
 });
 
 test('only the text copies of pages are kept out of search', () => {
@@ -84,9 +88,11 @@ test('only the text copies of pages are kept out of search', () => {
     { key: 'X-Robots-Tag', value: 'noindex' },
   ]);
   // A new public text file needs a decision: exclude it from the rule or not.
-  const text = readdirSync(new URL('../../public/', import.meta.url)).filter(
-    (file) => file.endsWith('.txt')
-  );
+  const text = readdirSync(new URL('../../public/', import.meta.url), {
+    recursive: true,
+  })
+    .map(String)
+    .filter((file) => file.endsWith('.txt'));
   assert.deepEqual(text, ['app-ads.txt']);
   const source = new RegExp(`^${headers[0].source}$`);
   for (const path of ['/about.txt', '/index.txt', '/products/robots.txt'])
