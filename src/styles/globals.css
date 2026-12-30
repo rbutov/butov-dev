@@ -888,16 +888,18 @@ a:hover > .arrow-out {
 
 /* ----------------------------------------------------------------- Gallery */
 /* The strip is as wide as the screen, so pictures leave past its edges. The
-   space on the sides is inside the strip and scrolls away with them. */
+   space on the sides is inside the strip and scrolls away with them. On a phone
+   one picture rests in the middle. It fits the height of the screen, but stays
+   over a third of the width, so its neighbors always reach the edges. */
 .gallery {
-  --card: clamp(13rem, 21vw, 17rem);
-  --side: max(2.5rem, calc((100% - 84rem) / 2 + 2.5rem));
+  --card: min(72vw, 19rem, max(34vh, 13rem, 36vw));
+  --side: calc((100% - var(--card)) / 2);
   display: flex;
   gap: 1rem;
   padding: 0 var(--side) 1rem;
   overflow-x: auto;
   scroll-padding-inline: var(--side);
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
@@ -907,17 +909,17 @@ a:hover > .arrow-out {
 .gallery li {
   flex: none;
   width: var(--card);
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
-/* On a phone one picture rests in the middle, with its neighbors showing. */
-@media (max-width: 767px) {
+/* With more room, the first picture lines up with the heading. */
+@media (min-width: 768px) {
   .gallery {
-    --card: clamp(13rem, min(72vw, 40svh), 19rem);
-    --side: calc((100% - var(--card)) / 2);
-    scroll-snap-type: x mandatory;
+    --card: clamp(13rem, 21vw, 17rem);
+    --side: max(2.5rem, calc((100% - 84rem) / 2 + 2.5rem));
+    scroll-snap-type: x proximity;
   }
   .gallery li {
-    scroll-snap-align: center;
+    scroll-snap-align: start;
   }
 }
 .gallery img {

@@ -172,7 +172,7 @@ export default async function ProductPage({ params }: Props) {
                 <ScreenImage
                   product={product}
                   screen={screen}
-                  sizes="(min-width: 1024px) 272px, (min-width: 768px) 208px, 72vw"
+                  sizes="(min-width: 1024px) 272px, (min-width: 768px) 208px, (min-width: 423px) 304px, 72vw"
                 />
               </li>
             ))}
