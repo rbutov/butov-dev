@@ -3,11 +3,13 @@ import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { type ReactNode } from 'react';
 
 import '../styles/globals.css';
+import '../styles/demos.css';
 import JsonLd from '~/components/json-ld';
 import SiteFooter from '~/components/site-footer';
 import SiteHeader from '~/components/site-header';
 import { site } from '~/content/site';
 import { siteSchema } from '~/lib/structured-data';
+import { pageColors } from '~/lib/theme';
 
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
@@ -35,10 +37,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0b0d' },
-  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -50,12 +48,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
-        {/* Sets the theme before the first paint, so it never flashes. */}
+        {/* Sets the theme before the first paint, so it never flashes. It also
+            colors the browser's bars, which Next.js can't do for a saved theme. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()`,
+            __html: `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.createElement('meta');m.name='theme-color';m.content=${JSON.stringify(pageColors)}[t];document.head.append(m)})()`,
           }}
         />
+        {/* Without JavaScript the page is light, and these can't work. The
+            footer has every link. */}
+        <noscript>
+          <meta name="theme-color" content={pageColors.light} />
+          <style>{`.menu-button,.theme-switch,.demo-bar .button{display:none}`}</style>
+        </noscript>
         <JsonLd data={siteSchema} />
       </head>
       <body className="font-sans">

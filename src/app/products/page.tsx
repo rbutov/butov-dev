@@ -1,22 +1,16 @@
-import Link from 'next/link';
-
 import { MoreLink, SmartLink, TextLink } from '~/components/links';
 import { PageHeader, Row } from '~/components/page-parts';
-import {
-  ProductIcon,
-  StageScreens,
-  stageStyle,
-} from '~/components/product-media';
 import ProductLinks from '~/components/product-links';
+import { ProductIcon } from '~/components/product-media';
+import ProductWall from '~/components/product-wall';
 import { ProductActions, Status } from '~/components/store-status';
-import { productPath, products } from '~/content/products';
+import { productNames, productPath, products } from '~/content/products';
 import { openSource, site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Products',
-  description:
-    'Apps by Ruslan Butov: Holo Guru, Mahjong Guru, Split Guru, TradingSims and Cube Solver. See what each one does, who it’s for and where to get it.',
+  description: `Apps by Ruslan Butov: ${productNames}. See what each one does, who it’s for and where to get it.`,
   path: '/products',
 });
 
@@ -30,58 +24,51 @@ export default function ProductsPage() {
         </p>
       </PageHeader>
 
-      <div className="container-page grid gap-20 md:gap-28">
-        {products.map((product, index) => (
-          <article
-            key={product.slug}
-            id={product.slug}
-            className="grid items-start gap-8 lg:grid-cols-[7fr_5fr] lg:gap-14"
-          >
-            <Link
-              href={productPath(product)}
-              className="stage block"
-              style={stageStyle(product)}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <StageScreens product={product} priority={index === 0} />
-            </Link>
-            <div>
-              <div className="flex items-center gap-4">
-                <ProductIcon product={product} size={64} />
-                <div>
-                  <h2 className="text-3xl font-semibold tracking-tight">
-                    <Link href={productPath(product)}>{product.name}</Link>
-                  </h2>
-                  <p className="text-[15px] text-mute">
-                    <Status product={product} />
-                  </p>
+      <div className="container-page">
+        <h2 className="sr-only">All products</h2>
+        <ProductWall products={products} priority />
+      </div>
+
+      <section className="container-page pt-20 md:pt-28">
+        <h2 className="display-3 pb-8">Side by side</h2>
+        <div className="compare">
+          {products.map((product) => (
+            <details key={product.slug} id={product.slug}>
+              <summary>
+                <ProductIcon product={product} size={44} />
+                <span className="compare-name">
+                  <span className="font-semibold">{product.name}</span>
+                  <span className="text-[15px] text-mute">{product.kind}</span>
+                </span>
+                <span className="compare-status">
+                  <Status product={product} />
+                </span>
+              </summary>
+              <div className="compare-body">
+                <dl className="facts">
+                  <dt>For</dt>
+                  <dd>{product.audience}</dd>
+                  <dt>Main features</dt>
+                  <dd>{product.mainFeatures}</dd>
+                </dl>
+                <dl className="facts">
+                  <dt>Runs on</dt>
+                  <dd>{product.platforms}</dd>
+                  <dt>Price</dt>
+                  <dd>{product.price}</dd>
+                </dl>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-2">
+                  <ProductActions product={product} />
+                  <MoreLink href={productPath(product)}>
+                    About {product.name}
+                  </MoreLink>
+                  <ProductLinks product={product} />
                 </div>
               </div>
-              <p className="mt-5">{product.summary}</p>
-              <dl className="facts mt-6">
-                <dt>For</dt>
-                <dd>{product.audience}</dd>
-                <dt>Main features</dt>
-                <dd>{product.mainFeatures}</dd>
-                <dt>Runs on</dt>
-                <dd>{product.platforms}</dd>
-                <dt>Price</dt>
-                <dd>{product.price}</dd>
-              </dl>
-              <div className="mt-7">
-                <ProductActions product={product} />
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
-                <MoreLink href={productPath(product)}>
-                  About {product.name}
-                </MoreLink>
-                <ProductLinks product={product} />
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <div className="container-page pb-24 pt-24 md:pt-32">
         <Row title="How the apps are paid for">
@@ -99,10 +86,11 @@ export default function ProductsPage() {
         </Row>
         <Row title="Where to find them">
           <p>
-            Apps that have been released are listed on my{' '}
-            <TextLink href={site.appStore}>App Store developer page</TextLink>.
-            The others are in development, and their official websites already
-            describe what they do.
+            Apps that have been released are listed on my developer pages on the{' '}
+            <TextLink href={site.appStore}>App Store</TextLink> and{' '}
+            <TextLink href={site.googlePlay}>Google Play</TextLink>. The others
+            are in development, and their official websites already describe
+            what they do.
           </p>
         </Row>
         <Row title="Open source">

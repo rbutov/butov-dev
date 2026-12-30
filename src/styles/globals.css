@@ -128,6 +128,7 @@ p {
   line-height: 1.02;
 }
 .display-1 {
+  overflow-wrap: break-word;
   font-size: clamp(2.875rem, 5.85vw, 5.25rem);
   letter-spacing: -0.042em;
   line-height: 0.98;
@@ -215,29 +216,9 @@ a:hover > .arrow-out {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--page) 86%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px);
-  backdrop-filter: saturate(1.6) blur(18px);
-}
-/* The header's hairline appears once the page has moved under it. */
-.site-header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: var(--line);
-}
-@supports (animation-timeline: scroll()) {
-  .site-header::after {
-    animation: header-line linear both;
-    animation-timeline: scroll();
-    animation-range: 0 60px;
-  }
-}
-@keyframes header-line {
-  from {
-    opacity: 0;
-  }
+  /* Solid, with no line or shadow, so that it's one piece with Safari's
+     status bar. */
+  background: var(--page);
 }
 .site-logo {
   display: inline-flex;
@@ -279,7 +260,6 @@ a:hover > .arrow-out {
   height: calc(100dvh - 4rem);
   overflow-y: auto;
   background: var(--page);
-  border-top: 1px solid var(--line);
 }
 .mobile-menu:not([hidden]) {
   animation: menu-in 0.22s ease-out;
@@ -604,12 +584,12 @@ a:hover > .arrow-out {
 }
 .status {
   display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
-  white-space: nowrap;
 }
 .status::before {
   content: '';
+  flex: none;
+  margin-top: calc(0.5lh - 4.5px);
   width: 9px;
   height: 9px;
   border: 1.5px solid currentColor;
@@ -619,42 +599,211 @@ a:hover > .arrow-out {
   background: currentColor;
 }
 
-/* ------------------------------------------------------------ Product list */
-.product-row {
+/* ------------------------------------------------------------ Product wall
+   Large tiles come two in a row, the rest three in a row, with no gaps. */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 1023px) {
+  .wall[data-odd] > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.wall-tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 19rem;
+  border-radius: 24px;
+}
+.wall-copy {
+  padding: 1.1rem 1.1rem 0;
+}
+.wall-copy h3 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  margin-top: 0.85rem;
+  font-size: min(1.1875rem, 4.95vw);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.wall-tagline {
+  display: none;
+}
+.wall-status {
+  margin-top: 0.35rem;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.wall .status {
+  align-items: baseline;
+  white-space: normal;
+}
+.wall .status::before {
+  flex: none;
+}
+.wall-screen {
+  --w: min(74%, 13rem);
+  display: flex;
+  flex: 1 0 9rem;
+  justify-content: center;
+  min-height: 0;
+  max-height: 13rem;
+  margin-top: 1.25rem;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.wall-tile:hover .wall-screen {
+  transform: translateY(-10px);
+}
+.wall-screen > * {
+  flex: none;
+  height: max-content;
+}
+@media (min-width: 640px) {
+  .wall {
+    gap: 1.25rem;
+  }
+  .wall-tile {
+    min-height: 26rem;
+    border-radius: 28px;
+  }
+  .wall-copy {
+    padding: 1.75rem 1.75rem 0;
+  }
+  .wall-copy h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    font-size: 1.625rem;
+  }
+  .wall-tagline {
+    display: block;
+    max-width: 22rem;
+    margin-top: 0.4rem;
+  }
+  .wall-status {
+    margin-top: 0.7rem;
+    font-size: 15px;
+  }
+  .wall-screen {
+    flex-basis: 15rem;
+    max-height: 15rem;
+  }
+}
+@media (min-width: 1024px) {
+  .wall {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .wall > li {
+    grid-column: span 2;
+  }
+  .wall > li[data-lead] {
+    grid-column: span 3;
+  }
+  .wall > li[data-lead]:only-child {
+    grid-column: 1 / -1;
+  }
+  [data-lead] .wall-tile {
+    flex-direction: row;
+    height: 27rem;
+  }
+  [data-lead] .wall-copy {
+    flex: 1;
+    padding: 2.25rem 0 2.25rem 2.25rem;
+  }
+  [data-lead] .wall-copy h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    font-size: 2.25rem;
+    letter-spacing: -0.035em;
+  }
+  [data-lead] .wall-screen {
+    --w: 15.5rem;
+    flex: none;
+    width: 19rem;
+    max-height: none;
+    margin-top: 3rem;
+  }
+}
+/* A whole tile card is centred. A phone runs off the bottom edge. */
+.wall-screen .tile {
+  margin-block: 0.5rem 1.5rem;
+}
+
+/* ------------------------------------------------------------ Side by side */
+.compare {
+  border-bottom: 1px solid var(--line);
+}
+.compare details {
+  border-top: 1px solid var(--line);
+}
+.compare summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.25rem 1.1rem;
-  padding-block: 1.4rem;
-  border-top: 1px solid var(--line);
+  gap: 0.15rem 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
 }
-.product-row .product-icon {
+.compare summary::-webkit-details-marker {
+  display: none;
+}
+.compare-name {
+  display: grid;
+  line-height: 1.35;
+}
+.compare summary .product-icon {
   grid-row: span 2;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
-.product-row:hover .product-icon {
-  transform: scale(1.06);
+.compare-status {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--mute);
 }
-.product-row .arrow-right {
+.compare summary::after {
+  content: '';
   grid-column: 3;
   grid-row: 1 / span 2;
+  width: 9px;
+  height: 9px;
+  margin: -4px 6px 0 0;
+  border: solid currentColor;
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
 }
-.product-row:hover .arrow-right {
-  transform: translateX(4px);
+.compare details[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.compare-body {
+  display: grid;
+  gap: 0 3.5rem;
+  padding-bottom: 2rem;
+}
+.compare-body > :last-child {
+  margin-top: 1.25rem;
 }
 @media (min-width: 900px) {
-  .product-row {
-    grid-template-columns:
-      auto minmax(0, 5fr) minmax(0, 6fr) minmax(0, 4fr)
-      auto;
-    gap: 1.5rem;
+  .compare summary {
+    grid-template-columns: auto minmax(0, 7fr) minmax(0, 5fr) auto;
   }
-  .product-row .product-icon {
+  .compare summary .product-icon {
     grid-row: auto;
   }
-  .product-row .arrow-right {
+  .compare-status {
+    grid-column: auto;
+  }
+  .compare summary::after {
     grid-column: auto;
     grid-row: auto;
+  }
+  .compare-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-left: 3.75rem;
   }
 }
 
@@ -701,9 +850,6 @@ a:hover > .arrow-out {
 
 /* --------------------------------------------------------------- Questions */
 .faq details {
-  border-bottom: 1px solid var(--line);
-}
-.faq details:first-child {
   border-top: 1px solid var(--line);
 }
 .faq summary {
@@ -1104,10 +1250,6 @@ a:hover > .arrow-out {
 :root[data-theme='dark'] .theme-switch-thumb {
   transform: translateX(16px);
 }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.25s;
-}
 .editor-caret {
   animation: caret 1s step-end infinite;
 }
@@ -1125,9 +1267,7 @@ a:hover > .arrow-out {
 }
 @media (prefers-reduced-motion: reduce) {
   .editor-caret,
-  .ai-caption:not(:empty)::after,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  .ai-caption:not(:empty)::after {
     animation: none;
   }
   .theme-switch-thumb {
@@ -1162,19 +1302,15 @@ a:hover > .arrow-out {
 .showcase-copy {
   padding: 1.75rem 1.5rem 0.75rem;
 }
-.flagship-stage {
-  --w: min(70%, 22rem);
-  display: flex;
-  justify-content: center;
-  height: clamp(28rem, 100%, 46rem);
-  padding-top: 3.5rem;
-}
 .highlights {
   display: grid;
   gap: 3.5rem 1.5rem;
 }
+/* The color is only a tint here, so the screens carry the section. */
 .highlight-stage {
   --w: min(66%, 18.5rem);
+  background: color-mix(in oklab, var(--stage) 16%, var(--surface));
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1232,11 +1368,60 @@ a:hover > .arrow-out {
   color: var(--mute);
 }
 .next-product {
+  --w: 5rem;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  padding-top: clamp(2.25rem, 4vw, 3.5rem);
-  border-top: 1px solid var(--line);
+  gap: 1rem;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  padding: 1.75rem 1.5rem;
+}
+.next-product > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .next-product .display-3 {
+    font-size: 1.625rem;
+  }
+}
+@media (max-width: 379px) {
+  .next-product {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+  .next-product .product-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+  .next-product .display-3 {
+    font-size: 1.375rem;
+  }
+}
+.next-product .bracket {
+  display: none;
+}
+.next-product .arrow-right {
+  flex: none;
+}
+@media (min-width: 640px) {
+  .next-product {
+    gap: 1.75rem;
+    padding: 2.5rem 3rem;
+  }
+  .next-product .bracket {
+    display: block;
+    width: auto;
+    height: 6rem;
+    margin: 0;
+    animation: none;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  .next-product:hover .bracket-left {
+    transform: translateX(-8px);
+  }
+  .next-product:hover .bracket-right {
+    transform: translateX(8px);
+  }
 }
 .support-row {
   display: grid;
@@ -1248,6 +1433,11 @@ a:hover > .arrow-out {
 }
 .support-row-links {
   grid-column: 2;
+}
+@media (max-width: 359px) {
+  .support-row {
+    column-gap: 0.5rem;
+  }
 }
 @media (min-width: 900px) {
   .support-row {

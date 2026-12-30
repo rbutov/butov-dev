@@ -15,6 +15,7 @@ export const site = {
   },
   email: 'ruslan@butov.dev',
   appStore: 'https://apps.apple.com/us/developer/ruslan-butov/id1526717651',
+  googlePlay: 'https://play.google.com/store/apps/developer?id=Ruslan+Butov',
   github: 'https://github.com/rbutov',
   linkedin: 'https://linkedin.com/in/rbutov',
   repository: 'https://github.com/rbutov/butov-dev',

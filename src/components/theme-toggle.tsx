@@ -2,22 +2,14 @@
 
 import { useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+import { pageColors, type Theme } from '~/lib/theme';
 
-function applyTheme(theme: Theme) {
-  const update = () => {
-    document.documentElement.dataset.theme = theme;
-  };
-  const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-  if (!reduceMotion && 'startViewTransition' in document) {
-    // `ready` rejects when the transition is skipped (hidden tab, rapid
-    // clicks); the theme is still applied, so the rejection can be ignored.
-    document.startViewTransition(update).ready.catch(() => undefined);
-  } else {
-    update();
-  }
+function showTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  // Browsers color their own bars with this, so it has to match the header.
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', pageColors[theme]);
 }
 
 export default function ThemeToggle() {
@@ -36,7 +28,7 @@ export default function ThemeToggle() {
           : media.matches
             ? 'dark'
             : 'light';
-      document.documentElement.dataset.theme = next;
+      showTheme(next);
       setTheme(next);
     };
     sync();
@@ -51,7 +43,7 @@ export default function ThemeToggle() {
   function toggle() {
     const next: Theme =
       document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+    showTheme(next);
     setTheme(next);
     // Back on the system's theme: forget the choice, so it follows again.
     const system: Theme = window.matchMedia('(prefers-color-scheme: dark)')

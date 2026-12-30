@@ -51,6 +51,11 @@ export const holoGuru: Product = {
   stage: [collection, scan, binder],
   screensNote:
     'Previews from hologuru.app. The cards and their values are made up.',
+  demo: {
+    title: 'One stamp, a very different card',
+    text: 'Move across the card to catch the light. Then switch the print and see why it matters to tell them apart.',
+    note: 'A small demo for this page. The card and both values are made up.',
+  },
   highlights: [
     {
       title: 'Point the camera, get the card',

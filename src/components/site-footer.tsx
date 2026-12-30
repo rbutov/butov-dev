@@ -1,16 +1,24 @@
 import { productPath, products } from '~/content/products';
 import { site } from '~/content/site';
+import { shorten } from '~/lib/product-wall';
 
 import Logo from './logo';
 import { SmartLink } from './links';
 
+const { shown, more } = shorten(products, 6);
+
 const groups = [
   {
     title: 'Products',
-    links: products.map((product) => ({
-      href: productPath(product),
-      label: product.name,
-    })),
+    links: [
+      ...shown.map((product) => ({
+        href: productPath(product),
+        label: product.name,
+      })),
+      ...(more > 0
+        ? [{ href: '/products', label: `All ${products.length} products` }]
+        : []),
+    ],
   },
   {
     title: 'Studio',
@@ -25,6 +33,7 @@ const groups = [
     title: 'Elsewhere',
     links: [
       { href: site.appStore, label: 'App Store' },
+      { href: site.googlePlay, label: 'Google Play' },
       { href: site.github, label: 'GitHub' },
       { href: site.linkedin, label: 'LinkedIn' },
     ],

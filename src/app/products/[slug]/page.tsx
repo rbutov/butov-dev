@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import Bracket from '~/components/bracket';
+import DemoSection from '~/components/demos/demo-section';
 import { ArrowRight } from '~/components/icons';
 import JsonLd from '~/components/json-ld';
 import { SmartLink, TextLink } from '~/components/links';
@@ -124,6 +126,8 @@ export default async function ProductPage({ params }: Props) {
         </dl>
       </section>
 
+      <DemoSection product={product} />
+
       <div
         className="container-page highlights"
         data-count={product.highlights.length}
@@ -224,13 +228,19 @@ export default async function ProductPage({ params }: Props) {
             {product.notice && <p className="text-mute">{product.notice}</p>}
           </div>
         </Row>
-        <Link href={productPath(next)} className="next-product">
-          <ProductIcon product={next} size={56} />
+        <Link
+          href={productPath(next)}
+          className="stage next-product"
+          style={stageStyle(next)}
+        >
+          <Bracket side="left" />
+          <ProductIcon product={next} size={64} />
           <span>
-            <span className="block text-[15px] text-mute">Next product</span>
+            <span className="block text-[15px]">Next product</span>
             <span className="display-3 block">{next.name}</span>
           </span>
-          <ArrowRight className="ml-auto h-6 w-6" />
+          <ArrowRight className="ml-auto h-7 w-7" />
+          <Bracket side="right" />
         </Link>
       </div>
     </article>

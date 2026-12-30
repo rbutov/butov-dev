@@ -7,11 +7,11 @@ applying anywhere.
 This is a review of the **website**. It isn't legal advice, and it can't predict
 a platform's decision. Three separate things are involved:
 
-| | What it means | Where it stands |
-| --- | --- | --- |
-| Website readiness | The site is complete, honest and easy to review | Ready after this redesign is deployed |
-| Business eligibility | The operator is a type of applicant the platform accepts | **Not established.** The site describes an individual, not a registered company |
-| Platform approval | The platform reviewed the account, the app and the documents | Not applied for |
+|                      | What it means                                                | Where it stands                                                                 |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Website readiness    | The site is complete, honest and easy to review              | Ready after this redesign is deployed                                           |
+| Business eligibility | The operator is a type of applicant the platform accepts     | **Not established.** The site describes an individual, not a registered company |
+| Platform approval    | The platform reviewed the account, the app and the documents | Not applied for                                                                 |
 
 ## The main finding
 
@@ -30,19 +30,19 @@ app, though it says this is "not recommended for real app integrations"
 
 ## Website checklist
 
-| Requirement | Asked by | State |
-| --- | --- | --- |
-| Public, working HTTPS site on an owned domain | TikTok, Meta, Google, Apple | Done |
-| Not only a landing page or a login page | TikTok | Done: products, development, about, support, contact |
-| Relevant content without signing in | TikTok | Done |
-| Clear statement of who operates it | All | Done: header text, footer, About, Contact, both legal pages |
-| Real products with links to official sites | All | Done: five products |
-| Privacy Policy and Terms visible without opening a menu | TikTok | Done: footer of every page |
-| Direct contact for users | TikTok | Done: Contact and Support, by email |
-| Email on the website's own domain | TikTok, Apple (organizations) | Done: ruslan@butov.dev. Send yourself a test message before applying |
-| No broken or non-HTTPS links | Meta | Done: checked on December 30, 2026 |
-| No false or unproven company claims | All | Done: no company, team, customer, revenue or rating claims |
-| Legal name matches documents exactly | Meta, TikTok | **Owner:** depends on the applicant |
+| Requirement                                             | Asked by                      | State                                                                |
+| ------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------- |
+| Public, working HTTPS site on an owned domain           | TikTok, Meta, Google, Apple   | Done                                                                 |
+| Not only a landing page or a login page                 | TikTok                        | Done: products, development, about, support, contact                 |
+| Relevant content without signing in                     | TikTok                        | Done                                                                 |
+| Clear statement of who operates it                      | All                           | Done: header text, footer, About, Contact, both legal pages          |
+| Real products with links to official sites              | All                           | Done: five products                                                  |
+| Privacy Policy and Terms visible without opening a menu | TikTok                        | Done: footer of every page                                           |
+| Direct contact for users                                | TikTok                        | Done: Contact and Support, by email                                  |
+| Email on the website's own domain                       | TikTok, Apple (organizations) | Done: ruslan@butov.dev. Send yourself a test message before applying |
+| No broken or non-HTTPS links                            | Meta                          | Done: checked on December 30, 2026                                   |
+| No false or unproven company claims                     | All                           | Done: no company, team, customer, revenue or rating claims           |
+| Legal name matches documents exactly                    | Meta, TikTok                  | **Owner:** depends on the applicant                                  |
 
 ## What a website can't satisfy
 
@@ -107,12 +107,12 @@ change anything that doesn't sound right or isn't true.
 
 ## Gaps in the products
 
-| Product | Gap |
-| --- | --- |
-| Holo Guru | The website doesn't name its developer |
-| Mahjong Guru | No terms page on the website |
-| TradingSims | Uses an address on another domain, ruslan@butov.dev |
-| Cube Solver | The privacy page says "Contact email to be added". There is no support or terms page |
+| Product      | Gap                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------ |
+| Holo Guru    | The website doesn't name its developer                                               |
+| Mahjong Guru | No terms page on the website                                                         |
+| TradingSims  | Uses an address on another domain, ruslan@butov.dev                                  |
+| Cube Solver  | The privacy page says "Contact email to be added". There is no support or terms page |
 
 ## Recommended changes on product websites
 

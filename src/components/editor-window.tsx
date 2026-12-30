@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { productPath, products } from '~/content/products';
 import { site } from '~/content/site';
+import { shorten } from '~/lib/product-wall';
 
 import WindowControls from './window-controls';
 
@@ -29,6 +30,7 @@ function Text({ value, href }: { value: string; href?: string }) {
 
 /** The site's original front page: a profile in a small code editor. */
 export default function EditorWindow() {
+  const { shown, more } = shorten(products, 6);
   return (
     <div className="editor-window">
       <div className="flex h-10 items-center gap-3 px-4">
@@ -55,11 +57,19 @@ export default function EditorWindow() {
           <span className="editor-line pl-[2ch]">
             <Key>publishes</Key>: [
           </span>
-          {products.map((product) => (
+          {shown.map((product) => (
             <span key={product.slug} className="editor-line pl-[4ch]">
               <Text value={product.name} href={productPath(product)} />,
             </span>
           ))}
+          {more > 0 && (
+            <span className="editor-line pl-[4ch] text-[color:var(--code-comment)]">
+              {'// '}
+              <Link href="/products" className="profile-link">
+                and {more} more
+              </Link>
+            </span>
+          )}
           <span className="editor-line pl-[2ch]">],</span>
           <span className="editor-line pl-[2ch]">
             <Key>github</Key>:{' '}

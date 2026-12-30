@@ -1,44 +1,28 @@
-import Link from 'next/link';
-
 import Bracket from '~/components/bracket';
+import DemoSection from '~/components/demos/demo-section';
 import EditorWindow from '~/components/editor-window';
-import { ArrowRight } from '~/components/icons';
 import { Button, MoreLink, TextLink } from '~/components/links';
 import {
-  Device,
   ProductIcon,
   StageScreens,
   stageStyle,
 } from '~/components/product-media';
+import ProductWall from '~/components/product-wall';
 import Showcase from '~/components/showcase';
-import { ProductActions, Status } from '~/components/store-status';
-import { flagship, productPath, products } from '~/content/products';
+import { Status } from '~/components/store-status';
+import { productPath, products } from '~/content/products';
 import { site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
+import { shorten } from '~/lib/product-wall';
 
 export const metadata = pageMetadata({
   description: site.description,
   path: '/',
 });
 
-const holoGuruPoints = [
-  {
-    title: 'Scan',
-    text: 'Hold a card up to the camera, or lay out a few at once.',
-  },
-  {
-    title: 'Identify',
-    text: 'The app names the card and helps you tell apart prints that look the same.',
-  },
-  {
-    title: 'Estimate',
-    text: 'See an estimated value where one is available, or enter your own.',
-  },
-  {
-    title: 'Organize',
-    text: 'Keep digital binders with the same pages and pockets as the real ones.',
-  },
-];
+// The tabs stay few enough to read. The wall below holds the rest.
+const featured = products.slice(0, 5);
+const wall = shorten(products, 8);
 
 const work = [
   {
@@ -81,7 +65,7 @@ export default function HomePage() {
 
         <div className="mt-8 md:mt-10">
           <Showcase
-            items={products.map((product, index) => ({
+            items={featured.map((product, index) => ({
               slug: product.slug,
               name: product.name,
               style: stageStyle(product),
@@ -110,117 +94,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-page section">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <ProductIcon product={flagship} size={64} />
-            <h2 className="display-2 mt-6">
-              Every card you own, finally in order
-            </h2>
-            <p className="lede mt-6">
-              Holo Guru is for trading card collectors who want to know what
-              they have, where it is and roughly what it’s worth.
-            </p>
-            <dl className="feature-grid mt-10">
-              {holoGuruPoints.map((point) => (
-                <div key={point.title}>
-                  <dt>{point.title}</dt>
-                  <dd>{point.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-10">
-              <ProductActions product={flagship} />
-            </div>
-            <p className="mt-6 text-[15px] text-mute">
-              Follow Holo Guru on{' '}
-              {flagship.social?.map((link, index, all) => (
-                <span key={link.network}>
-                  <TextLink href={link.url}>{link.network}</TextLink>
-                  {index < all.length - 2
-                    ? ', '
-                    : index === all.length - 2
-                      ? ' and '
-                      : '.'}
-                </span>
-              ))}
-            </p>
-          </div>
-          <div className="stage flagship-stage" style={stageStyle(flagship)}>
-            <Device
-              product={flagship}
-              screen={flagship.stage[0]}
-              sizes="(min-width: 1024px) 360px, 70vw"
-            />
-          </div>
-        </div>
-        <p className="mt-4 text-[13px] text-mute lg:text-right">
-          {flagship.screensNote}
-        </p>
-      </section>
+      {products.slice(0, 2).map((product, index) => (
+        <DemoSection
+          key={product.slug}
+          product={product}
+          linked
+          flipped={index % 2 === 1}
+        />
+      ))}
 
-      <section className="container-page pb-8">
+      <section className="container-page pb-[clamp(4.5rem,8.5vw,7.75rem)]">
         <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
-          <h2 className="display-3">All products</h2>
-          <MoreLink href="/products">Compare them in detail</MoreLink>
+          <h2 className="display-2">Everything I make</h2>
+          <MoreLink href="/products">
+            {wall.more > 0
+              ? `See all ${products.length} products`
+              : 'Compare them in detail'}
+          </MoreLink>
         </div>
-        <ul className="border-b border-line">
-          {products.map((product) => (
-            <li key={product.slug}>
-              <Link href={productPath(product)} className="product-row">
-                <ProductIcon product={product} size={56} />
-                <h3 className="text-xl font-semibold tracking-tight">
-                  {product.name}
-                </h3>
-                <p className="text-mute max-[899px]:hidden">{product.kind}</p>
-                <p className="text-[15px] text-mute">
-                  <Status product={product} />
-                </p>
-                <ArrowRight />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="container-page section">
-        <h2 className="display-2 max-w-[18ch]">
-          One person, from the first sketch to the support inbox
-        </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-          {work.map((item) => (
-            <div key={item.title}>
-              <h3 className="text-xl font-semibold tracking-tight">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-mute">{item.text}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10">
-          <MoreLink href="/development">How I build software</MoreLink>
-        </div>
+        <ProductWall products={wall.shown} />
       </section>
 
       <section className="bg-surface">
-        <div className="container-page section grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
-          <div>
-            <h2 className="display-3">Hi, I’m Ruslan</h2>
-            <div className="lede prose-page mt-6">
-              <p>
-                I’m a software engineer in the San Francisco Bay Area, and I
-                make and publish these apps on my own.
-              </p>
-              <p>
-                There’s no team page because there’s no team. When you write
-                about an app, the person who built it reads your message.
-              </p>
+        <div className="container-page section">
+          <div className="grid items-center gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
+            <div>
+              <h2 className="display-2">Hi, I’m Ruslan</h2>
+              <div className="lede prose-page mt-6">
+                <p>
+                  I’m a software engineer in the San Francisco Bay Area, and I
+                  make and publish these apps on my own.
+                </p>
+                <p>
+                  There’s no team page because there’s no team. When you write
+                  about an app, the person who built it reads your message.
+                </p>
+              </div>
+              <div className="mt-6">
+                <MoreLink href="/about">More about me</MoreLink>
+              </div>
             </div>
-            <div className="mt-6">
-              <MoreLink href="/about">More about me</MoreLink>
-            </div>
+            <EditorWindow />
           </div>
-          <EditorWindow />
+          <div className="mt-16 grid gap-10 border-t border-line pt-10 md:grid-cols-3 md:gap-12 lg:mt-24">
+            {work.map((item) => (
+              <div key={item.title}>
+                <h3 className="text-xl font-semibold tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-mute">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <MoreLink href="/development">How I build software</MoreLink>
+          </div>
         </div>
       </section>
 

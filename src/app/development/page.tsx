@@ -5,6 +5,7 @@ import { PageHeader, Row } from '~/components/page-parts';
 import { ProductIcon } from '~/components/product-media';
 import { productPath, products } from '~/content/products';
 import { pageMetadata } from '~/lib/metadata';
+import { shorten } from '~/lib/product-wall';
 
 export const metadata = pageMetadata({
   title: 'Software development',
@@ -63,6 +64,8 @@ const steps = [
   },
 ];
 
+const { shown } = shorten(products, 8);
+
 export default function DevelopmentPage() {
   return (
     <>
@@ -104,14 +107,14 @@ export default function DevelopmentPage() {
         </Row>
         <Row title="Who it’s for">
           <p>
-            People, not companies. The apps are for collectors, puzzle players,
-            friends at a restaurant table, first-time investors practicing with
-            play money, and kids learning to solve a cube.
+            People, not companies. The apps are for friends at a restaurant
+            table, card collectors, puzzle players, first-time investors
+            practicing with play money, and kids learning to solve a cube.
           </p>
         </Row>
         <Row title="What came out of it">
-          <ul>
-            {products.map((product) => (
+          <ul className="grid sm:grid-cols-2">
+            {shown.map((product) => (
               <li key={product.slug}>
                 <Link
                   href={productPath(product)}

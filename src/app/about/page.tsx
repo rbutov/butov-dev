@@ -33,7 +33,7 @@ export default function AboutPage() {
           <div className="prose-page">
             <p>
               I like software that takes a small, familiar hassle and makes it
-              pleasant: sorting a card collection, sharing a dinner bill,
+              pleasant: sharing a dinner bill, sorting a card collection,
               learning to solve a cube.
             </p>
             <p>
@@ -95,7 +95,8 @@ export default function AboutPage() {
             <p>
               I develop and operate the products on this site as an individual.
               Released apps appear under the name Ruslan Butov on{' '}
-              <TextLink href={site.appStore}>the App Store</TextLink>.
+              <TextLink href={site.appStore}>the App Store</TextLink> and{' '}
+              <TextLink href={site.googlePlay}>Google Play</TextLink>.
             </p>
             <p>
               Each app has its own website, support address, privacy policy and,

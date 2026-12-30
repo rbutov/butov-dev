@@ -1,3 +1,5 @@
+import { listNames } from '~/lib/product-wall';
+
 import { cubeSolver } from './cube-solver';
 import { holoGuru } from './holo-guru';
 import { mahjongGuru } from './mahjong-guru';
@@ -13,14 +15,15 @@ export type { Product, Screen, StoreListing } from './types';
  * all read this list. See docs/ADDING-A-PRODUCT.md.
  */
 export const products: readonly Product[] = [
+  splitGuru,
   holoGuru,
   mahjongGuru,
-  splitGuru,
   tradingSims,
   cubeSolver,
 ];
 
-export const flagship = holoGuru;
+/** "Split Guru, Holo Guru and more", for page descriptions. */
+export const productNames = listNames(products.map(({ name }) => name));
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);

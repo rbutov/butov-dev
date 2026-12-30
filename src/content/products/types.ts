@@ -49,12 +49,20 @@ export type Product = {
   platformsShort: string;
   price: string;
   languages?: string;
-  /** Colors of the product's stage. `ink` must reach 4.5:1 on `stage`. */
+  /** Colors of the product's stage. `ink` must reach 4.5:1 on both. */
   theme: { stage: string; glow: string; ink: string };
   /** Three screens for the stage: left, centre, right. */
   stage: [Screen, Screen, Screen];
+  /** The screen on the product wall, if not the centre of the stage. */
+  wall?: Screen;
   /** Where the pictures come from, when they aren't plain app screenshots. */
   screensNote?: string;
+  /**
+   * Words for the playable demo, if src/components/demos/demo.tsx has one for
+   * this slug. Without it, pages show the product's screens instead.
+   */
+  demo?: { title: string; text: string; note: string };
+  /** Two to four, so the grid stays even. */
   highlights: Highlight[];
   features: Feature[];
   gallery?: { title: string; screens: Screen[] };

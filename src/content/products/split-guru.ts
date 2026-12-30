@@ -39,13 +39,18 @@ export const splitGuru: Product = {
   price:
     'Free with ads and three bill scans a month. Split Guru Premium is an optional subscription with unlimited scans and no ads.',
   languages: 'English, Russian, Ukrainian and Belarusian',
-  theme: { stage: '#ffb68c', glow: '#ffe0bf', ink: '#2b1206' },
+  theme: { stage: '#2cc0b2', glow: '#8eeadf', ink: '#04302c' },
   stage: [
     step('scan', 'A restaurant receipt inside the camera’s scanning frame.'),
     table,
     step('shares', 'Four people with their shares and tips.'),
   ],
   screensNote: 'Previews from splitguru.app, with an example bill.',
+  demo: {
+    title: 'Who had the pasta?',
+    text: 'Tap a name to say who ate what. Everyone’s share updates as you go, tax included, and the shares always add up to the bill.',
+    note: 'A small demo for this page, with the example bill from splitguru.app.',
+  },
   highlights: [
     {
       title: 'Scan the receipt',
@@ -57,7 +62,7 @@ export const splitGuru: Product = {
     },
     {
       title: 'Everyone picks their own',
-      text: 'Friends join your table from their phones, nearby or with a code, and tap what they had. A shared dish can be split evenly or 2 to 1.',
+      text: 'Friends join your table from their phones, nearby or with a code, and tap what they had. A shared dish can be split evenly or 2\u00a0to\u00a01.',
       screen: step(
         'pick',
         'A dish shared by four people, one shared by two, and a choice of tips.'

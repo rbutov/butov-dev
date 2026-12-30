@@ -19,7 +19,7 @@ export const personSchema = {
       addressCountry: site.operator.countryCode,
     },
   },
-  sameAs: [site.github, site.linkedin, site.appStore],
+  sameAs: [site.github, site.linkedin, site.appStore, site.googlePlay],
 };
 
 export const siteSchema = {

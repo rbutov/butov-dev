@@ -43,24 +43,32 @@ export const mahjongGuru: Product = {
     'Anyone who likes a quiet puzzle, including players who want large, high-contrast tiles.',
   mainFeatures:
     '100 levels, a daily board, 26 layouts, four tile sets, hints and endless undo',
-  status: 'Available on the App Store',
+  status: 'On the App Store and Google Play',
   listings: [
     {
       store: 'App Store',
       state: 'available',
       url: 'https://apps.apple.com/us/app/mahjong-guru-solitaire/id6850850912',
     },
-    { store: 'Google Play', state: 'coming-soon' },
+    {
+      store: 'Google Play',
+      state: 'available',
+      url: 'https://play.google.com/store/apps/details?id=app.mahjongguru',
+    },
   ],
-  platforms:
-    'iPhone and iPad with iOS 16 or later. Android 8 or later is coming soon.',
-  platformsShort: 'iPhone, iPad',
+  platforms: 'iPhone and iPad with iOS 16 or later, and Android 8 or later',
+  platformsShort: 'iPhone, iPad, Android',
   price:
     'Free with ads. Remove ads is an optional one-time purchase, not a subscription.',
   languages: 'English, Russian and Simplified Chinese',
-  theme: { stage: '#0d4a45', glow: '#1f7a6c', ink: '#f3efe2' },
+  theme: { stage: '#0d4a45', glow: '#1b7265', ink: '#f3efe2' },
   stage: [home, board, levels],
   screensNote: 'Previews from mahjongguru.app, in the winter look.',
+  demo: {
+    title: 'Clear the table',
+    text: 'Match two of a kind. A tile is free when nothing lies on it and its left or right side is open.',
+    note: 'A small demo for this page. The game has 26 layouts, and every board can be solved.',
+  },
   highlights: [
     {
       title: 'Every board can be solved',
@@ -120,7 +128,8 @@ export const mahjongGuru: Product = {
     },
     {
       question: 'Is it on Android?',
-      answer: 'Not yet. It’s coming soon to Google Play.',
+      answer:
+        'Yes. It’s on Google Play for phones and tablets with Android 8 or later.',
     },
     {
       question: 'Does it work offline?',
@@ -139,5 +148,8 @@ export const mahjongGuru: Product = {
     privacy: 'https://mahjongguru.app/privacy',
   },
   supportEmail: 'support@mahjongguru.app',
-  schema: { category: 'GameApplication', operatingSystem: 'iOS 16 or later' },
+  schema: {
+    category: 'GameApplication',
+    operatingSystem: 'iOS 16 or later, Android 8 or later',
+  },
 };
