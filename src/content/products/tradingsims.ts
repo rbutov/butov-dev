@@ -57,7 +57,7 @@ export const tradingSims: Product = {
   highlights: [
     {
       title: 'Orders that work like the real ones',
-      text: 'Buy by dollars or by shares, at the market price or with a limit. Add a stop-loss and a take-profit before you confirm.',
+      text: 'Buy by dollars or by shares, with a stop-loss and a take-profit if you want them. Limit orders open as your rank grows.',
       screen: screen(
         'trade',
         'The order form, buying $500 of NVIDIA with virtual cash.'
@@ -99,7 +99,7 @@ export const tradingSims: Product = {
     {
       question: 'Can I lose or win real money?',
       answer:
-        'No. Every balance, reward and trade is play money with no cash value. There are no deposits, withdrawals or real orders.',
+        'No. Every balance, reward and trade is play money with no cash value, and no order is real. Optional purchases do cost real money, and what you buy can’t be cashed out.',
     },
     {
       question: 'Is it financial advice?',
@@ -127,6 +127,6 @@ export const tradingSims: Product = {
     'Play money only. No deposits, no withdrawals, no real trades. Not financial advice.',
   schema: {
     category: 'GameApplication',
-    operatingSystem: 'iOS 26 or later, Android 8 or later',
+    operatingSystem: 'iOS 26 or later, iPadOS 26 or later, Android 8 or later',
   },
 };

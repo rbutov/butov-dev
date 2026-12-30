@@ -4,7 +4,7 @@ export const site = {
   url: 'https://butov.dev',
   title: 'Ruslan Butov, independent software developer and publisher',
   description:
-    'I design, develop and publish mobile and web apps for collectors, players, friends and learners. Independent software from the San Francisco Bay Area.',
+    'Ruslan Butov is an independent developer in the San Francisco Bay Area who designs, builds and publishes iPhone, Android and web apps.',
   operator: {
     name: 'Ruslan Butov',
     role: 'Independent Software Developer & Publisher',

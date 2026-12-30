@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import test from 'node:test';
+
+// The site's own import style: "~/" for src/, and no file extensions.
+registerHooks({
+  resolve(specifier, context, next) {
+    const url = specifier.startsWith('~/')
+      ? new URL(`../${specifier.slice(2)}`, import.meta.url).href
+      : specifier;
+    for (const path of [url, `${url}.ts`, `${url}/index.ts`]) {
+      try {
+        return next(path, context);
+      } catch {
+        // Try the next spelling.
+      }
+    }
+    return next(specifier, context);
+  },
+});
+const { products, getDownloads, productPath } =
+  await import('../content/products/index.ts');
+const { site } = await import('../content/site.ts');
+const { pageMetadata } = await import('./metadata.ts');
+const { productSchema, profileSchema } = await import('./structured-data.ts');
+const { default: sitemap } = await import('../app/sitemap.ts');
+
+test('the sitemap lists every page once', () => {
+  const app = new URL('../app/', import.meta.url);
+  const pages = readdirSync(app, { recursive: true })
+    .map(String)
+    .filter((file) => /(^|\/)page\.tsx$/.test(file) && !file.includes('['))
+    .map((file) => new URL(file.replace(/\/?page\.tsx$/, ''), site.url).href);
+  const expected = [
+    ...pages,
+    ...products.map((product) => new URL(productPath(product), site.url).href),
+  ];
+  assert.deepEqual(
+    sitemap()
+      .map(({ url }) => url)
+      .sort(),
+    expected.sort()
+  );
+});
+
+test('a page points search and social previews at the same address', () => {
+  const page = pageMetadata({ title: 'T', description: 'D', path: '/terms' });
+  assert.equal(page.alternates?.canonical, '/terms');
+  assert.equal(page.openGraph?.url, '/terms');
+  assert.equal(page.openGraph?.title, 'T | Ruslan Butov');
+});
+
+test('search results have room for the product and site descriptions', () => {
+  for (const { name, summary } of products)
+    assert.ok(summary.length <= 160, `${name}: ${summary.length}`);
+  assert.ok(site.description.length <= 160);
+});
+
+test('structured data offers only what a store has', () => {
+  for (const product of products) {
+    const [app] = productSchema(product)['@graph'];
+    const live = getDownloads(product).map(({ url }) => url);
+    assert.equal('offers' in app, live.length > 0, product.name);
+    assert.deepEqual('downloadUrl' in app ? app.downloadUrl : [], live);
+    assert.equal(
+      app.operatingSystem.includes('iPadOS'),
+      product.platforms.includes('iPad'),
+      product.name
+    );
+  }
+  assert.equal(profileSchema.mainEntity.name, site.operator.name);
+});
+
+test('only the text copies of pages are kept out of search', () => {
+  const { headers } = JSON.parse(
+    readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')
+  );
+  assert.equal(headers.length, 1);
+  const source = new RegExp(`^${headers[0].source}$`);
+  for (const path of ['/about.txt', '/index.txt', '/products/robots.txt'])
+    assert.match(path, source);
+  for (const path of ['/robots.txt', '/app-ads.txt', '/', '/about'])
+    assert.doesNotMatch(path, source);
+});

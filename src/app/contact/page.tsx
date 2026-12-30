@@ -17,8 +17,8 @@ export default function ContactPage() {
     <>
       <PageHeader title="Contact">
         <p>
-          I read this inbox myself. For help with an app, its own support
-          address further down is the quickest way.
+          I read this inbox myself. For help with an app, the support address
+          listed for it below is the quickest way.
         </p>
         <a
           href={`mailto:${site.email}`}

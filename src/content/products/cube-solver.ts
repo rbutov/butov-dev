@@ -30,7 +30,7 @@ export const cubeSolver: Product = {
   description: [
     'Cube Solver teaches one beginner method in 28 short lessons. You learn a step on a 3D cube, then do the same step on a real one.',
     'Stuck with a mixed-up cube? Show each side to the camera, and the app guides you one move at a time until it’s solved.',
-    'It’s made for kids to use on their own. There’s no account, no chat and nothing to upload, and the lessons work offline.',
+    'It’s made for kids to use on their own. There’s no account, no chat and no way to post anything, and the lessons work offline.',
   ],
   audience:
     'Kids learning their first cube, the grown-ups helping them, and anyone who never got past one side.',
@@ -104,7 +104,7 @@ export const cubeSolver: Product = {
     {
       question: 'Is it safe for kids to use alone?',
       answer:
-        'It has no chat, no accounts, no ads and nothing to upload. Progress stays on the phone.',
+        'It has no chat, no accounts and no ads, and progress stays on the phone. The app can send one anonymous report a day, with counts such as lessons finished and nothing that says who you are. The privacy policy has the details.',
     },
   ],
   links: {

@@ -157,9 +157,8 @@ export default function HomePage() {
           Need help with an app, or want to talk business?
         </h2>
         <p className="lede mt-5">
-          Every app has its own support contact in the{' '}
-          <TextLink href="/support">support directory</TextLink>. For anything
-          else, write to me.
+          The <TextLink href="/support">support directory</TextLink> has the
+          right address for every app. For anything else, write to me.
         </p>
         <a href={`mailto:${site.email}`} className="address-link mt-10">
           <Bracket side="left" />

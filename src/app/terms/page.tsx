@@ -7,7 +7,7 @@ import { pageMetadata } from '~/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Terms of Use',
   description:
-    'The terms for using butov.dev, and links to the terms of each app published by Ruslan Butov.',
+    'The terms for using butov.dev, a website by Ruslan Butov, and links to the separate terms of the apps that have them.',
   path: '/terms',
 });
 
@@ -40,9 +40,9 @@ export default function TermsPage() {
         <Row title="My apps">
           <p>
             The site describes software that you get elsewhere, such as the App
-            Store. Using an app is covered by that app’s own terms, where it has
-            them, and by the terms of the store. Purchases are made in the
-            store, never on this site.
+            Store or Google Play. Using an app is covered by that app’s own
+            terms, where it has them, and by the terms of the store. Purchases
+            are made in the store, never on this site.
           </p>
           <ul className="mt-5 grid gap-3">
             {products.map(
@@ -56,6 +56,13 @@ export default function TermsPage() {
                 )
             )}
           </ul>
+        </Row>
+        <Row title="Demos">
+          <p>
+            The playable demos on this site are small examples with made-up
+            data. They show an idea, not the whole app. Nothing on this site is
+            financial advice.
+          </p>
         </Row>
         <Row title="Unreleased products">
           <p>
@@ -75,12 +82,13 @@ export default function TermsPage() {
             <TextLink href={`${site.repository}/blob/main/LICENSE`}>
               MIT License
             </TextLink>
-            . That license doesn’t cover my name, logos, app icons or
+            . That license doesn’t cover my name, logos, app names, icons or
             screenshots.
           </p>
           <p>
-            Other names and trademarks belong to their owners. Mentioning them
-            doesn’t mean they endorse me or my apps.
+            The fonts and a few small icons come from open source projects and
+            keep their own licenses. Other names and trademarks belong to their
+            owners. Mentioning them doesn’t mean they endorse me or my apps.
           </p>
         </Row>
         <Row title="Links to other sites">

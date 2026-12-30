@@ -96,7 +96,7 @@ export const splitGuru: Product = {
     },
     {
       title: 'Bills stay on your phone',
-      text: 'Saved bills live on your phone, not in a cloud account.',
+      text: 'Saved bills live on your phone, not in a cloud account. The iPhone app shares receipt scans to improve reading unless you turn that off.',
     },
     {
       title: 'Joining is free',

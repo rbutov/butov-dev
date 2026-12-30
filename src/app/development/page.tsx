@@ -8,9 +8,9 @@ import { pageMetadata } from '~/lib/metadata';
 import { shorten } from '~/lib/product-wall';
 
 export const metadata = pageMetadata({
-  title: 'Software development',
+  title: 'How I build iPhone, Android and web apps',
   description:
-    'How I design, build, publish and maintain my own iPhone, Android and web apps, from the first idea to customer support.',
+    'How Ruslan Butov designs, builds, publishes and maintains independent apps in Swift, Kotlin and TypeScript, from the first idea to customer support.',
   path: '/development',
 });
 

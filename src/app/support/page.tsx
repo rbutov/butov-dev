@@ -7,8 +7,8 @@ import { site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
 
 export const metadata = pageMetadata({
-  title: 'Support',
-  description: `Get help with ${productNames}. Support addresses, help pages, privacy policies and terms for every app.`,
+  title: 'App support',
+  description: `Get help with ${productNames}. Find each app’s support address, privacy policy and other help pages.`,
   path: '/support',
 });
 

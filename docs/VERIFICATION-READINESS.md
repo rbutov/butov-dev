@@ -9,7 +9,7 @@ a platform's decision. Three separate things are involved:
 
 |                      | What it means                                                | Where it stands                                                                 |
 | -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| Website readiness    | The site is complete, honest and easy to review              | Ready after this redesign is deployed                                           |
+| Website readiness    | The site is complete, honest and easy to review              | Ready                                                                           |
 | Business eligibility | The operator is a type of applicant the platform accepts     | **Not established.** The site describes an individual, not a registered company |
 | Platform approval    | The platform reviewed the account, the app and the documents | Not applied for                                                                 |
 
@@ -79,14 +79,18 @@ app, though it says this is "not recommended for real app integrations"
 
 The [Privacy Policy](../src/app/privacy/page.tsx) and
 [Terms of Use](../src/app/terms/page.tsx) are drafts that describe how the site
-works today. **The owner should review both before merging**, with a lawyer if
-the site will support a business application. Points to decide:
+works today. **The owner should review both**, with a lawyer if the site will
+support a business application. Points to decide:
 
 - **Email.** The policy says messages are kept only as long as the conversation
   or a legal obligation needs. Confirm that this is what happens, or change it.
 - **Hosting.** It says Vercel processes technical request data and that no
-  analytics are used. Confirm that Web Analytics and Speed Insights are off in
-  the Vercel project.
+  analytics are used. On December 30, 2026 the Vercel project had Web Analytics
+  off, and the live pages loaded no analytics script. Check again before
+  turning on either Web Analytics or Speed Insights.
+- **Demos.** Both pages describe the playable demos: they run in the browser,
+  save and send nothing, and use made-up data. Update them if a demo changes
+  that.
 - **Governing law.** The terms don't name one, because that is the owner's
   choice.
 - **Ownership.** The terms say the names, icons and screenshots belong to the
