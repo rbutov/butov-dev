@@ -572,8 +572,12 @@
   flex: 1 0 100%;
   margin-bottom: 0.4rem;
 }
-.cube-bar .button {
+.stage .cube-bar .button {
   flex: 1 1 auto;
+  background: #0d175647;
+}
+.stage .cube-bar .button:hover {
+  background: #0d175675;
 }
 .cubie {
   position: absolute;

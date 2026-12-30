@@ -55,8 +55,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.createElement('meta');m.name='theme-color';m.content=${JSON.stringify(pageColors)}[t];document.head.append(m)})()`,
           }}
         />
-        {/* Without JavaScript these can't work. The footer has every link. */}
+        {/* Without JavaScript the page is light, and these can't work. The
+            footer has every link. */}
         <noscript>
+          <meta name="theme-color" content={pageColors.light} />
           <style>{`.menu-button,.theme-switch,.demo-bar .button{display:none}`}</style>
         </noscript>
         <JsonLd data={siteSchema} />
