@@ -39,7 +39,7 @@ export const splitGuru: Product = {
   price:
     'Free with ads and three bill scans a month. Split Guru Premium is an optional subscription with unlimited scans and no ads.',
   languages: 'English, Russian, Ukrainian and Belarusian',
-  theme: { stage: '#ffb68c', glow: '#ffe0bf', ink: '#2b1206' },
+  theme: { stage: '#2cc0b2', glow: '#8eeadf', ink: '#04302c' },
   stage: [
     step('scan', 'A restaurant receipt inside the camera’s scanning frame.'),
     table,

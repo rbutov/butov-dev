@@ -216,17 +216,9 @@ a:hover > .arrow-out {
   position: sticky;
   top: 0;
   z-index: 50;
-  /* Solid, so that Safari's status bar above it takes the same color. */
+  /* Solid, with no line or shadow, so that it's one piece with Safari's
+     status bar. */
   background: var(--page);
-}
-/* No line under the header. The page fades out as it moves under it. */
-.site-header::after {
-  content: '';
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 1.25rem;
-  background: linear-gradient(var(--page), transparent);
-  pointer-events: none;
 }
 .site-logo {
   display: inline-flex;

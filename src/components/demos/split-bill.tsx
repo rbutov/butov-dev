@@ -11,7 +11,7 @@ import {
 } from './split-bill-math';
 
 const people = [
-  { name: 'You', color: '#0b7a70' },
+  { name: 'You', color: '#0a7b73' },
   { name: 'Lana', color: '#c02c63' },
   { name: 'Anna', color: '#a94d0c' },
   { name: 'Artem', color: '#6545cb' },
