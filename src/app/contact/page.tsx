@@ -40,18 +40,21 @@ export default function ContactPage() {
             . Please say who you are and which product it’s about.
           </p>
         </Row>
-        <Row title="Help with an app">
+        <Row title="Apps and their websites">
           <ul className="grid gap-4">
             {products.map((product) => (
               <li
                 key={product.slug}
-                className="grid gap-x-6 sm:grid-cols-[11rem_1fr]"
+                className="grid gap-x-6 sm:grid-cols-[11rem_1fr_11rem]"
               >
                 <span className="font-semibold">{product.name}</span>
                 <TextLink
                   href={`mailto:${product.supportEmail}?subject=${encodeURIComponent(`${product.name} support`)}`}
                 >
                   {product.supportEmail}
+                </TextLink>
+                <TextLink href={product.links.website}>
+                  {new URL(product.links.website).host}
                 </TextLink>
               </li>
             ))}
@@ -61,21 +64,6 @@ export default function ContactPage() {
             pages and answers to common questions.
           </p>
         </Row>
-        <Row title="Official websites">
-          <ul className="grid gap-4">
-            {products.map((product) => (
-              <li
-                key={product.slug}
-                className="grid gap-x-6 sm:grid-cols-[11rem_1fr]"
-              >
-                <span className="font-semibold">{product.name}</span>
-                <TextLink href={product.links.website}>
-                  {new URL(product.links.website).host}
-                </TextLink>
-              </li>
-            ))}
-          </ul>
-        </Row>
         <Row title="Official accounts">
           <ul className="grid gap-4">
             <li className="grid gap-x-6 sm:grid-cols-[11rem_1fr]">
@@ -84,6 +72,7 @@ export default function ContactPage() {
                 <TextLink href={site.github}>GitHub</TextLink>
                 <TextLink href={site.linkedin}>LinkedIn</TextLink>
                 <TextLink href={site.appStore}>App Store</TextLink>
+                <TextLink href={site.googlePlay}>Google Play</TextLink>
               </span>
             </li>
             {products.map(

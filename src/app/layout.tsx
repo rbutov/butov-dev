@@ -3,6 +3,7 @@ import { JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google';
 import { type ReactNode } from 'react';
 
 import '../styles/globals.css';
+import '../styles/demos.css';
 import JsonLd from '~/components/json-ld';
 import SiteFooter from '~/components/site-footer';
 import SiteHeader from '~/components/site-header';
@@ -56,6 +57,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()`,
           }}
         />
+        {/* Without JavaScript these can't work. The footer has every link. */}
+        <noscript>
+          <style>{`.menu-button,.theme-switch,.demo-bar .button{display:none}`}</style>
+        </noscript>
         <JsonLd data={siteSchema} />
       </head>
       <body className="font-sans">

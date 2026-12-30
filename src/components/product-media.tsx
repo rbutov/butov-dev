@@ -28,12 +28,12 @@ export function ProductIcon({
   return (
     <picture className="contents">
       {/* The name always stands next to the icon, so the picture is silent. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/products/${product.slug}/icon.png`}
         alt=""
         width={size}
         height={size}
+        loading="lazy"
         className={`product-icon ${className}`}
       />
     </picture>
@@ -55,7 +55,6 @@ export function ScreenImage({
   return (
     <picture className="contents">
       {/* The static export has no image optimizer. Both sizes are in public/. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`${path}.webp`}
         srcSet={`${path}-360.webp 360w, ${path}.webp ${screen.width}w`}

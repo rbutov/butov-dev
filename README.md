@@ -17,6 +17,7 @@ npm run dev
 Before publishing:
 
 ```sh
+npm test
 npm run lint
 npm run typecheck
 npm run build
@@ -38,6 +39,7 @@ secrets are needed in GitHub Actions. CI checks lint, types and the static build
   reads
 - `src/content/site.ts`: operator, contact, navigation and open source projects
 - `src/app/`: pages, sitemap, robots and social images, all built as static files
+- `src/components/demos/`: the playable demo of each product
 - `src/components/`, `src/lib/`: interface parts, metadata and structured data
 - `src/styles/globals.css`: colors, type and the light and dark themes
 - `public/products/`: icons and screens

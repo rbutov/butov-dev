@@ -46,6 +46,11 @@ export const splitGuru: Product = {
     step('shares', 'Four people with their shares and tips.'),
   ],
   screensNote: 'Previews from splitguru.app, with an example bill.',
+  demo: {
+    title: 'Who had the pasta?',
+    text: 'Tap a name to say who ate what. Everyone’s share updates as you go, tax included, and the shares always add up to the bill.',
+    note: 'A small demo for this page, with the example bill from splitguru.app.',
+  },
   highlights: [
     {
       title: 'Scan the receipt',

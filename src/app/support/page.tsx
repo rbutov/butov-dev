@@ -2,14 +2,13 @@ import { TextLink } from '~/components/links';
 import { PageHeader, Row } from '~/components/page-parts';
 import ProductLinks from '~/components/product-links';
 import { ProductIcon } from '~/components/product-media';
-import { products } from '~/content/products';
+import { productNames, products } from '~/content/products';
 import { site } from '~/content/site';
 import { pageMetadata } from '~/lib/metadata';
 
 export const metadata = pageMetadata({
   title: 'Support',
-  description:
-    'Get help with Holo Guru, Mahjong Guru, Split Guru, TradingSims or Cube Solver. Support addresses, help pages, privacy policies and terms for every app.',
+  description: `Get help with ${productNames}. Support addresses, help pages, privacy policies and terms for every app.`,
   path: '/support',
 });
 
@@ -21,6 +20,9 @@ export default function SupportPage() {
           Pick your app and write to its address. Say which phone you have, what
           you did and what you saw. Never send a password, a sign-in code or
           payment details.
+        </p>
+        <p className="mt-4">
+          <TextLink href="#questions">Common questions</TextLink>
         </p>
       </PageHeader>
       <div className="container-page pb-24">
@@ -49,7 +51,7 @@ export default function SupportPage() {
         </ul>
 
         <div className="pt-20">
-          <Row title="Common questions">
+          <Row title="Common questions" id="questions">
             <div className="faq">
               <details>
                 <summary>How do I cancel a subscription?</summary>

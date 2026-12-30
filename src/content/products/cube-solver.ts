@@ -44,9 +44,14 @@ export const cubeSolver: Product = {
   platforms: 'iPhone, in beta. Android is coming.',
   platformsShort: 'iPhone',
   price: 'The beta is free and has no ads.',
-  theme: { stage: '#4457ea', glow: '#8b9bff', ink: '#ffffff' },
+  theme: { stage: '#4457ea', glow: '#5668f0', ink: '#ffffff' },
   stage: [home, lesson, scan],
   screensNote: 'Real screens from the iPhone app.',
+  demo: {
+    title: 'Two turns from solved',
+    text: 'Press the button that lights up. Drag the cube to look around it, then mix it up and try again.',
+    note: 'A small demo for this page. The app teaches the whole cube, step by step.',
+  },
   highlights: [
     {
       title: 'One step at a time',

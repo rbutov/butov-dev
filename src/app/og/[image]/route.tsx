@@ -81,7 +81,14 @@ export async function GET(
             height={132}
             style={{ borderRadius: 30 }}
           />
-          <div style={{ marginTop: 28, fontSize: 96, lineHeight: 1 }}>
+          <div
+            style={{
+              marginTop: 28,
+              // Long names get smaller instead of running into the brackets.
+              fontSize: Math.min(96, 1450 / product.name.length),
+              lineHeight: 1,
+            }}
+          >
             {product.name}
           </div>
           <div

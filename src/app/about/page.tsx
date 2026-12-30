@@ -95,7 +95,8 @@ export default function AboutPage() {
             <p>
               I develop and operate the products on this site as an individual.
               Released apps appear under the name Ruslan Butov on{' '}
-              <TextLink href={site.appStore}>the App Store</TextLink>.
+              <TextLink href={site.appStore}>the App Store</TextLink> and{' '}
+              <TextLink href={site.googlePlay}>Google Play</TextLink>.
             </p>
             <p>
               Each app has its own website, support address, privacy policy and,

@@ -49,6 +49,11 @@ export const tradingSims: Product = {
   stage: [chart, portfolio, academy],
   screensNote:
     'App screens with a demo game: the players and results are made up.',
+  demo: {
+    title: 'Pick your moment',
+    text: 'Choose a week to buy and a week to sell, and see what $5,000 of play money turns into.',
+    note: 'A small demo for this page. These prices are made up. The app uses real ones.',
+  },
   highlights: [
     {
       title: 'Orders that work like the real ones',
