@@ -889,8 +889,9 @@ a:hover > .arrow-out {
 /* ----------------------------------------------------------------- Gallery */
 /* The strip is as wide as the screen, so pictures leave past its edges. The
    space on the sides is inside the strip and scrolls away with them. On a phone
-   one picture rests in the middle. It fits the height of the screen, but stays
-   over a third of the width, so its neighbors always reach the edges. */
+   one picture rests in the middle. It shrinks on a short screen, but never below
+   13rem or 36vw, so on a sideways phone it can be taller than the screen and its
+   neighbors still reach the edges. The page repeats these widths in `sizes`. */
 .gallery {
   --card: min(72vw, 19rem, max(34vh, 13rem, 36vw));
   --side: calc((100% - var(--card)) / 2);
