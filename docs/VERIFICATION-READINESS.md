@@ -89,7 +89,7 @@ support a business application. Points to decide:
   off, and the live pages loaded no analytics script. Check again before
   turning on either Web Analytics or Speed Insights.
 - **Demos.** Both pages describe the playable demos: they run in the browser,
-  save and send nothing, and use made-up data. Update them if a demo changes
+  record nothing, load pictures only from this website and use made-up data. Update them if a demo changes
   that.
 - **Governing law.** The terms don't name one, because that is the owner's
   choice.

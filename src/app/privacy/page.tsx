@@ -33,10 +33,11 @@ export default function PrivacyPage() {
         </Row>
         <Row title="What I collect">
           <p>
-            The pages themselves collect nothing. I don’t track visits, build
-            profiles, sell personal information or share it for advertising.
-            There’s no tracking to turn off, so the site works the same if your
-            browser sends a Do Not Track or Global Privacy Control signal.
+            I don’t use analytics, track visits, build profiles, sell personal
+            information or share it for advertising. The host processes some
+            technical data to deliver pages, described below. There’s no
+            tracking to turn off, so the site works the same if your browser
+            sends a Do Not Track or Global Privacy Control signal.
           </p>
           <p>
             If you use the light and dark switch, your browser remembers the
@@ -44,8 +45,9 @@ export default function PrivacyPage() {
             Clearing the site’s data in your browser removes it.
           </p>
           <p>
-            The playable demos run in your browser. What you do in them isn’t
-            saved or sent anywhere.
+            The playable demos run in your browser, and I don’t record what you
+            do in them. A demo may load another picture from this website as you
+            play.
           </p>
         </Row>
         <Row title="Hosting">

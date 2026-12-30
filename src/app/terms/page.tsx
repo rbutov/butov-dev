@@ -18,8 +18,8 @@ export default function TermsPage() {
     <>
       <PageHeader title="Terms of Use">
         <p>
-          These terms cover the website butov.dev. My apps have their own. Last
-          updated {site.legalUpdated}.
+          These terms cover the website butov.dev. Some of my apps have their
+          own, linked below. Last updated {site.legalUpdated}.
         </p>
       </PageHeader>
       <div className="container-page prose-page pb-24">

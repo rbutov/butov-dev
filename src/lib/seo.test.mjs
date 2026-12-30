@@ -23,7 +23,8 @@ const { products, getDownloads, productPath } =
   await import('../content/products/index.ts');
 const { site } = await import('../content/site.ts');
 const { pageMetadata } = await import('./metadata.ts');
-const { productSchema, profileSchema } = await import('./structured-data.ts');
+const { personSchema, productSchema, profileSchema } =
+  await import('./structured-data.ts');
 const { default: sitemap } = await import('../app/sitemap.ts');
 
 test('the sitemap lists every page once', () => {
@@ -69,7 +70,9 @@ test('structured data offers only what a store has', () => {
       product.name
     );
   }
-  assert.equal(profileSchema.mainEntity.name, site.operator.name);
+  // The operator is an individual, and both graphs describe the same one.
+  assert.equal(profileSchema.mainEntity['@type'], 'Person');
+  assert.equal(profileSchema.mainEntity['@id'], personSchema['@id']);
 });
 
 test('only the text copies of pages are kept out of search', () => {
@@ -77,6 +80,14 @@ test('only the text copies of pages are kept out of search', () => {
     readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8')
   );
   assert.equal(headers.length, 1);
+  assert.deepEqual(headers[0].headers, [
+    { key: 'X-Robots-Tag', value: 'noindex' },
+  ]);
+  // A new public text file needs a decision: exclude it from the rule or not.
+  const text = readdirSync(new URL('../../public/', import.meta.url)).filter(
+    (file) => file.endsWith('.txt')
+  );
+  assert.deepEqual(text, ['app-ads.txt']);
   const source = new RegExp(`^${headers[0].source}$`);
   for (const path of ['/about.txt', '/index.txt', '/products/robots.txt'])
     assert.match(path, source);

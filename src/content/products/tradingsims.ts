@@ -28,7 +28,7 @@ export const tradingSims: Product = {
     'TradingSims is a trading game with real market prices and virtual cash. Start with $5,000 of play money, build a portfolio and learn how orders work.',
   description: [
     'Start with $5,000 in virtual cash and choose from over 200 stocks, ETFs and crypto pairs. Prices come from real markets and refresh about once a minute.',
-    'Read up to five years of price history, place market and limit orders, and set a stop-loss and a take-profit. Only closed trades move your rating, and virtual cash can’t buy it.',
+    'Read up to five years of price history, place market orders, and set a stop-loss and a take-profit. Limit orders open as your rank grows. Only closed trades move your rating, and virtual cash can’t buy it.',
     'No order ever reaches a real market. There’s nothing to deposit and nothing to withdraw.',
   ],
   audience:
@@ -57,7 +57,7 @@ export const tradingSims: Product = {
   highlights: [
     {
       title: 'Orders that work like the real ones',
-      text: 'Buy by dollars or by shares, with a stop-loss and a take-profit if you want them. Limit orders open as your rank grows.',
+      text: 'Buy by dollars or by shares, with a stop-loss and a take-profit if you want them. A higher rank adds limit orders.',
       screen: screen(
         'trade',
         'The order form, buying $500 of NVIDIA with virtual cash.'

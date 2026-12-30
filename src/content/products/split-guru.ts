@@ -95,8 +95,8 @@ export const splitGuru: Product = {
       text: 'Talk one to one or in groups, and share photos from the evening.',
     },
     {
-      title: 'Bills stay on your phone',
-      text: 'Saved bills live on your phone, not in a cloud account. The iPhone app shares receipt scans to improve reading unless you turn that off.',
+      title: 'Saved bills stay on your phone',
+      text: 'They aren’t kept in a cloud account. On iPhone, scan sharing and AI reading can send receipt photos and text. Both are on until you turn them off.',
     },
     {
       title: 'Joining is free',
