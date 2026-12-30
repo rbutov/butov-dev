@@ -887,19 +887,41 @@ a:hover > .arrow-out {
 }
 
 /* ----------------------------------------------------------------- Gallery */
+/* The strip is as wide as the screen, so pictures leave past its edges. The
+   space on the sides is inside the strip and scrolls away with them. On a phone
+   one picture rests in the middle. It shrinks on a short screen, but never below
+   13rem or 36vw, so on a sideways phone it can be taller than the screen and its
+   neighbors still reach the edges. The page repeats these widths in `sizes`. */
 .gallery {
+  --card: min(72vw, 19rem, max(34vh, 13rem, 36vw));
+  --side: calc((100% - var(--card)) / 2);
   display: flex;
   gap: 1rem;
-  padding-bottom: 1rem;
+  padding: 0 var(--side) 1rem;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--side);
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
+.gallery:focus-visible {
+  outline-offset: -2px;
+}
 .gallery li {
   flex: none;
-  width: clamp(13rem, 21vw, 17rem);
-  scroll-snap-align: start;
+  width: var(--card);
+  scroll-snap-align: center;
+}
+/* With more room, the first picture lines up with the heading. */
+@media (min-width: 768px) {
+  .gallery {
+    --card: clamp(13rem, 21vw, 17rem);
+    --side: max(2.5rem, calc((100% - 84rem) / 2 + 2.5rem));
+    scroll-snap-type: x proximity;
+  }
+  .gallery li {
+    scroll-snap-align: start;
+  }
 }
 .gallery img {
   width: 100%;
